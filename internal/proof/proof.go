@@ -73,7 +73,7 @@ type View struct {
 	Whole    bool // nothing is cropped away
 	Problem  bool
 	// Want is the recommended 1200 by 630 shape at the same scale. It is
-	// zero when the picture is already big enough in both directions.
+	// zero when the picture is already about that big or bigger.
 	Want Rect
 	// Canvas encloses the picture and the wanted shape. The picture's own
 	// origin is 0,0, so Canvas.X and Y are zero or negative.
@@ -387,27 +387,26 @@ func notes(a App, f fact, r *inspect.Result) []Note {
 		return out
 	}
 	instead := "No picture"
-	if a.Icon != nil && a.Kind == Text {
-		instead = "Site icon instead of a picture"
+	if a.Icon != nil && a.Kind == Text && a.ID == "imessage" {
+		instead = "Only the site icon"
 	}
 	switch f.fault {
 	case noTag:
-		if c.Platform == "x" {
-			bad("No picture, because twitter:image and og:image are missing")
-		} else {
-			bad("%s, because og:image is missing", instead)
-		}
+		bad("%s, because og:image is missing", instead)
 	case unusable:
 		bad("%s, because %s", instead, usableReason(c))
 	case unchecked:
 		out = append(out, Note{Text: "Picture not checked"})
 	case tooFewPixels:
-		bad("Small thumbnail, because %s", short(c.ImageWidth, c.ImageHeight))
+		bad("Small, because %s", short(c.ImageWidth, c.ImageHeight))
 	case cardType:
-		bad("Small card, because %s", cardTypeReason(c.TwitterCard))
+		bad("Small, because %s", cardTypeReason(c.TwitterCard))
 	case cropped:
 		e := edges(c, a.Crop)
 		bad("%s cut off, %d%% of the picture", strings.ToUpper(e[:1])+e[1:], percent(f.lost))
+	}
+	if c.Title == "" {
+		bad("No title, because og:title is missing")
 	}
 	if a.Title.Cut {
 		bad("Title is cut off here")
@@ -495,11 +494,11 @@ func (p *Proof) views(facts []fact) {
 func reason(f fact) string {
 	switch f.fault {
 	case noTag:
-		return "no picture tag"
+		return "og:image is missing"
 	case unusable:
 		return usableReason(f.card)
 	case unchecked:
-		return "picture not checked"
+		return "it was not checked"
 	}
 	return ""
 }
@@ -514,9 +513,9 @@ const tallest = 1.1
 func (v *View) frame(pic Picture) {
 	rw, rh := rules.Limits.RecommendedWidth, rules.Limits.RecommendedHeight
 	v.Canvas = Rect{0, 0, pic.W, pic.H}
-	if pic.W < rw || pic.H < rh {
-		// Never ask for a shape smaller than the one the picture already
-		// has room for.
+	// When the picture already holds that shape at nearly full size, a second
+	// outline on top of the crop would only get in the way.
+	if _, _, room, _ := rules.CropTo(pic.W, pic.H, rules.Limits.LargeAspect); float64(room) < 0.85*float64(rw) {
 		w := rw
 		x := 0
 		if pic.W > rw {

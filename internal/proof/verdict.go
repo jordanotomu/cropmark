@@ -125,6 +125,14 @@ func who(fs []fact, all int) string {
 	return names(ids)
 }
 
+// mid is who for the middle of a sentence.
+func mid(fs []fact, all int) string {
+	if len(fs) == all {
+		return "all six apps"
+	}
+	return who(fs, all)
+}
+
 // verb picks the singular form when there is one app.
 func verb(fs []fact, one, many string) string {
 	if len(fs) == 1 {
@@ -157,7 +165,7 @@ func (p *Proof) verdict(r *inspect.Result, facts []fact) {
 		p.Plain = fmt.Sprintf("All six apps show text only, which is easy to scroll past. Add a picture of %d by %d.", rules.Limits.RecommendedWidth, rules.Limits.RecommendedHeight)
 		return
 	} else if len(fs) > 0 {
-		say(Problem, fmt.Sprintf("Your link works, but %s %s no picture.", who(fs, n), verb(fs, "gets", "get")),
+		say(Problem, fmt.Sprintf("Your link works, but %s %s no picture.", mid(fs, n), verb(fs, "gets", "get")),
 			"They only read og:image, and this page sets twitter:image without it.")
 		return
 	}
@@ -180,7 +188,7 @@ func (p *Proof) verdict(r *inspect.Result, facts []fact) {
 		if f.card.ImageFrom == "twitter:image" && len(fs) == 1 {
 			detail += " X reads that tag first. Take it out and X uses og:image, like the other apps."
 		}
-		say(state, fmt.Sprintf("Your link works, but %s %s no picture.", who(fs, n), verb(fs, "gets", "get")), detail)
+		say(state, fmt.Sprintf("Your link works, but %s %s no picture.", mid(fs, n), verb(fs, "gets", "get")), detail)
 		return
 	}
 
@@ -207,14 +215,14 @@ func (p *Proof) verdict(r *inspect.Result, facts []fact) {
 		if card == "" {
 			now = "This page does not set it."
 		}
-		say(Problem, fmt.Sprintf("Your link works, but %s %s the picture small.", who(small, n), verb(small, "shows", "show")),
+		say(Problem, fmt.Sprintf("Your link works, but %s %s the picture small.", mid(small, n), verb(small, "shows", "show")),
 			"They wait for twitter:card to say “summary_large_image”. "+now)
 		return
 	}
 
 	if fs := having(facts, cropped); len(fs) > 0 {
-		f := fs[0]
-		say(Problem, fmt.Sprintf("Your link works, but %s %s off the %s of the picture.", who(fs, n), verb(fs, "cuts", "cut"), edges(f.card, f.app.Crop)),
+		f := factFor(fs, p.Views[0].Apps[0]) // the crop the drawing shows
+		say(Problem, fmt.Sprintf("Your link works, but %s %s off the %s of the picture.", mid(fs, n), verb(fs, "cuts", "cut"), edges(f.card, f.app.Crop)),
 			fmt.Sprintf("Only the part inside the red box is left, so %d%% of the picture is lost. Keep anything important inside it, or use a %d by %d picture.",
 				percent(f.lost), rules.Limits.RecommendedWidth, rules.Limits.RecommendedHeight))
 		p.Plain = fmt.Sprintf("%d%% of the picture is lost. Keep anything important near the middle, or use a %d by %d picture.",
@@ -235,7 +243,7 @@ func (p *Proof) verdict(r *inspect.Result, facts []fact) {
 	title, _ := m.Lookup("og:title", "<title>")
 	titleCut := cutBy(facts, func(a App) Line { return a.Title })
 	if len([]rune(title)) > rules.Limits.TitleMax && len(titleCut) > 0 {
-		say(Problem, fmt.Sprintf("Your link works, but %s %s the title short.", who(titleCut, n), verb(titleCut, "cuts", "cut")),
+		say(Problem, fmt.Sprintf("Your link works, but %s %s the title short.", mid(titleCut, n), verb(titleCut, "cuts", "cut")),
 			fmt.Sprintf("The title is %d characters long. Put the words that matter first, or shorten it to about %d.", len([]rune(title)), rules.Limits.TitleMax))
 		return
 	}
@@ -256,7 +264,7 @@ func (p *Proof) verdict(r *inspect.Result, facts []fact) {
 		if what == "description" {
 			l = either[0].app.Desc
 		}
-		say(Minor, fmt.Sprintf("Your link looks right, but %s %s the %s short.", who(either, n), verb(either, "cuts", "cut"), what),
+		say(Minor, fmt.Sprintf("Your link looks right, but %s %s the %s short.", mid(either, n), verb(either, "cuts", "cut"), what),
 			fmt.Sprintf("No tag is wrong. About %d characters fit, so make sure the start makes sense on its own.", len([]rune(l.String()))-1))
 		return
 	}

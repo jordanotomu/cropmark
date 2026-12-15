@@ -257,9 +257,9 @@ func TestDetailMatchesMarks(t *testing.T) {
 		notes[a.ID] = a.Notes[0].Text
 	}
 	for id, want := range map[string]string{
-		"imessage": "Small thumbnail, because 575 wide is under 600",
-		"x":        "Small card, because twitter:card is “summary”",
-		"discord":  "Small card, because twitter:card is “summary”",
+		"imessage": "Small, because 575 wide is under 600",
+		"x":        "Small, because twitter:card is “summary”",
+		"discord":  "Small, because twitter:card is “summary”",
 	} {
 		if notes[id] != want {
 			t.Errorf("%s: %q, want %q", id, notes[id], want)
