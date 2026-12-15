@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"github.com/jordanotomu/ogpeek/internal/inspect"
+	"github.com/jordanotomu/ogpeek/internal/parse"
 	"github.com/jordanotomu/ogpeek/internal/rules"
 )
 
@@ -207,8 +208,11 @@ func (p *Proof) app(r *inspect.Result, c rules.Card) fact {
 	if c.Image {
 		a.Picture = p.picture(c)
 		x, y, w, h := rules.CropTo(c.ImageWidth, c.ImageHeight, layout.Aspect)
-		a.Crop = Rect{x, y, w, h}
 		f.lost = 1 - float64(w)*float64(h)/(float64(c.ImageWidth)*float64(c.ImageHeight))
+		if f.lost < 0.01 { // a sliver nobody would notice, such as 1200x628 of 1200x630
+			x, y, w, h, f.lost = 0, 0, c.ImageWidth, c.ImageHeight, 0
+		}
+		a.Crop = Rect{x, y, w, h}
 	}
 	if plat.UsesIcon && c.IconProbe.OK() && (a.Kind == Text || c.Platform == "slack") {
 		a.Icon = c.IconProbe
@@ -526,6 +530,18 @@ func (v *View) frame(pic Picture) {
 	if least := int(math.Ceil(float64(v.Canvas.H) / tallest)); v.Canvas.W < least {
 		v.Canvas.W = least
 	}
+}
+
+// Starter returns the tags every page needs, all placeholders, for a page
+// that has not been checked yet.
+func Starter() []Change {
+	p := &Proof{}
+	c := &changer{p: p, m: &parse.Meta{}, used: map[string]bool{}}
+	c.title()
+	c.description()
+	c.add(Change{Add: []Markup{hole("og:image", "https://example.com/", holePicture)}})
+	c.card()
+	return p.Changes
 }
 
 // names joins app names for a sentence: "X", "X and Discord", "X, Slack and
