@@ -1,7 +1,7 @@
 # How it works
 
 ```
-cmd/ogpeek         options, exit codes, `ogpeek serve`
+cmd/cropmark         options, exit codes, `cropmark serve`
 api, hosted        the Vercel function and its settings
 internal/web       the page's HTTP handler: what may be checked, how often, how long
 internal/guard     network access for links from strangers
@@ -16,7 +16,7 @@ internal/page      HTML templates, styles and the small script
 internal/report    terminal, JSON and HTML output
 ```
 
-A check goes in one direction: `inspect` fetches and parses, `rules` judges, `proof` decides what to say, and `page` or `report` prints it. `proof` is plain computation with no network and no HTML, so `ogpeek --fix`, the report and the web page cannot give different answers.
+A check goes in one direction: `inspect` fetches and parses, `rules` judges, `proof` decides what to say, and `page` or `report` prints it. `proof` is plain computation with no network and no HTML, so `cropmark --fix`, the report and the web page cannot give different answers.
 
 ## Choices
 
@@ -60,7 +60,7 @@ The public server opens links that strangers paste. These are the rules, where e
 | Page text is never returned. Tag values are shortened. | `proof`, `page` | `TestNeverReturnsTheBody`, `TestPageSizeCap` |
 | Errors do not say what a private name points to | `proof.Explain` | `TestExplainNeverLeaks`, `TestRefusesUnsafeLinks` |
 | Other sites cannot start checks with an image, frame or script | `web.source` | `TestOnlyVisitsStartChecks` |
-| ogpeek does not check itself in a loop | `web.source` | `TestOnlyVisitsStartChecks` |
+| cropmark does not check itself in a loop | `web.source` | `TestOnlyVisitsStartChecks` |
 | Tag values cannot become markup | `html/template`, and a policy that allows no inline code | `TestHostileTagsAreEscaped` |
 
 `--allow-private` lifts the address and port rules for loopback and private networks. Metadata and link-local addresses stay refused. A server on a loopback address also refuses requests that name any other host, so a hostile site cannot point its own name at it (`TestLoopbackHost`).

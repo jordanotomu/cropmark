@@ -1,7 +1,7 @@
-# ogpeek developer tasks. Run `make help` for a list.
+# cropmark developer tasks. Run `make help` for a list.
 
 GO       ?= go
-BIN      := bin/ogpeek
+BIN      := bin/cropmark
 VERSION  ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS  := -s -w -X main.version=$(VERSION)
 DEMO     ?= 127.0.0.1:8098
@@ -10,8 +10,8 @@ DEMO     ?= 127.0.0.1:8098
 
 all: vet test build ## vet, test and build
 
-build: ## build bin/ogpeek
-	$(GO) build -trimpath -ldflags "$(LDFLAGS)" -o $(BIN) ./cmd/ogpeek
+build: ## build bin/cropmark
+	$(GO) build -trimpath -ldflags "$(LDFLAGS)" -o $(BIN) ./cmd/cropmark
 
 test: ## run tests
 	$(GO) test ./...

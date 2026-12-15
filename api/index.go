@@ -1,11 +1,11 @@
 // Package handler is the Vercel function. It receives every request and hands
-// it to the same handler that `ogpeek serve` runs.
+// it to the same handler that `cropmark serve` runs.
 package handler
 
 import (
 	"net/http"
 
-	"github.com/jordanotomu/ogpeek/hosted"
+	"github.com/jordanotomu/cropmark/hosted"
 )
 
 var site = hosted.Handler()

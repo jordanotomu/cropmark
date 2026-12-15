@@ -12,7 +12,7 @@ import (
 	"image/png"
 	"testing"
 
-	"github.com/jordanotomu/ogpeek/internal/imgsize"
+	"github.com/jordanotomu/cropmark/internal/imgsize"
 )
 
 func picture(w, h int, alpha uint8) image.Image {

@@ -2,7 +2,7 @@
 # `goreleaser release --clean` (or add a release workflow) when ready.
 version: 2
 
-project_name: ogpeek
+project_name: cropmark
 
 before:
   hooks:
@@ -10,9 +10,9 @@ before:
     - go test ./...
 
 builds:
-  - id: ogpeek
-    main: ./cmd/ogpeek
-    binary: ogpeek
+  - id: cropmark
+    main: ./cmd/cropmark
+    binary: cropmark
     env:
       - CGO_ENABLED=0
     flags:

@@ -1,12 +1,12 @@
 # Using the command line
 
 ```sh
-ogpeek example.com                          # https:// is assumed
-ogpeek https://a.example https://b.example  # several pages at once
-ogpeek --fix example.com                    # what is wrong, and the tags to change
-ogpeek --html report.html example.com       # the same page as the web version, in one file
-ogpeek --json example.com | jq .summary
-ogpeek --dir ./dist --base https://example.com --strict
+cropmark example.com                          # https:// is assumed
+cropmark https://a.example https://b.example  # several pages at once
+cropmark --fix example.com                    # what is wrong, and the tags to change
+cropmark --html report.html example.com       # the same page as the web version, in one file
+cropmark --json example.com | jq .summary
+cropmark --dir ./dist --base https://example.com --strict
 ```
 
 ## Options
@@ -30,16 +30,16 @@ The exit status is `0` when every check passes, `1` when one fails (or warns, wi
 ## The web page on your machine
 
 ```sh
-ogpeek serve                     # public sites only, like the hosted version
-ogpeek serve --allow-private     # also localhost and your own network, on any port
-ogpeek serve --addr 127.0.0.1:9000
+cropmark serve                     # public sites only, like the hosted version
+cropmark serve --allow-private     # also localhost and your own network, on any port
+cropmark serve --addr 127.0.0.1:9000
 ```
 
 `--allow-private` is refused unless the server listens on a loopback address. Otherwise anyone who could reach it could use it to look around your network.
 
 ## Checking a built site
 
-Each file becomes a page URL: `blog/post/index.html` is checked as `<origin>/blog/post/`. The origin is `--base` if given, otherwise the page's own `og:url` or canonical link, otherwise a placeholder. Relative references resolve exactly as they would once deployed, and image URLs on the site's origin are read from the folder, so `https://example.com/og.png` is checked as `./dist/og.png`. Images on other hosts (a CDN, say) are reported as not checked; run ogpeek against the deployed page to fetch them.
+Each file becomes a page URL: `blog/post/index.html` is checked as `<origin>/blog/post/`. The origin is `--base` if given, otherwise the page's own `og:url` or canonical link, otherwise a placeholder. Relative references resolve exactly as they would once deployed, and image URLs on the site's origin are read from the folder, so `https://example.com/og.png` is checked as `./dist/og.png`. Images on other hosts (a CDN, say) are reported as not checked; run cropmark against the deployed page to fetch them.
 
 ## In CI
 
@@ -50,14 +50,14 @@ Each file becomes a page URL: `blog/post/index.html` is checked as `<origin>/blo
     go-version: stable
 - name: Check link previews
   run: |
-    go install github.com/jordanotomu/ogpeek/cmd/ogpeek@latest
-    ogpeek --dir ./dist --base https://example.com --strict --html ogpeek-report.html
+    go install github.com/jordanotomu/cropmark/cmd/cropmark@latest
+    cropmark --dir ./dist --base https://example.com --strict --html cropmark-report.html
 - name: Upload preview report
   if: always()
   uses: actions/upload-artifact@v4
   with:
-    name: ogpeek-report
-    path: ogpeek-report.html
+    name: cropmark-report
+    path: cropmark-report.html
 ```
 
 The build fails when a check fails, and the report is attached either way.

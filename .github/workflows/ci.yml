@@ -28,9 +28,9 @@ jobs:
       - name: test
         run: go test -race ./...
       - name: build
-        run: go build ./cmd/ogpeek
+        run: go build ./cmd/cropmark
 
-  # ogpeek checking its own fixture site, the way a project would gate a
+  # cropmark checking its own fixture site, the way a project would gate a
   # deploy. The broken fixture page is expected to fail.
   dogfood:
     runs-on: ubuntu-latest
@@ -39,15 +39,15 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - run: go build -o ogpeek ./cmd/ogpeek
+      - run: go build -o cropmark ./cmd/cropmark
       - name: healthy page passes --strict
         run: |
           mkdir -p healthy
           cp testdata/site/index.html testdata/site/og.png testdata/site/apple-touch-icon.png healthy/
-          ./ogpeek --dir healthy --strict
+          ./cropmark --dir healthy --strict
       - name: broken page fails
         run: |
-          if ./ogpeek --dir testdata/site --quiet; then echo "expected a failure"; exit 1; fi
+          if ./cropmark --dir testdata/site --quiet; then echo "expected a failure"; exit 1; fi
 
   # The web page in a real browser: every state, keyboard use, and an
   # accessibility check.

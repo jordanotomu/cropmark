@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/testsite"
+	"github.com/jordanotomu/cropmark/internal/testsite"
 )
 
 // lockedBuffer lets the test read what serve has printed so far.
@@ -33,7 +33,7 @@ func (l *lockedBuffer) String() string {
 	return l.b.String()
 }
 
-// startServe runs `ogpeek serve` on a free port and returns its address.
+// startServe runs `cropmark serve` on a free port and returns its address.
 func startServe(t *testing.T, args ...string) string {
 	t.Helper()
 	ctx, cancel := context.WithCancel(context.Background())
@@ -91,7 +91,7 @@ func TestServeArguments(t *testing.T) {
 		"stray argument":          {[]string{"serve", "example.com"}, 2, "takes no arguments"},
 		"private and reachable":   {[]string{"serve", "--allow-private", "--addr", "0.0.0.0:0"}, 2, "only works on a loopback address"},
 		"private, every address":  {[]string{"serve", "--allow-private", "--addr", ":0"}, 2, "only works on a loopback address"},
-		"unusable address":        {[]string{"serve", "--addr", "127.0.0.1:99999"}, 2, "ogpeek:"},
+		"unusable address":        {[]string{"serve", "--addr", "127.0.0.1:99999"}, 2, "cropmark:"},
 		"private and a host name": {[]string{"serve", "--allow-private", "--addr", "example.com:80"}, 2, "only works on a loopback address"},
 	} {
 		code, _, errOut := runCLI(t, tt.args...)

@@ -1,4 +1,4 @@
-// Command ogpeek checks a page's link-preview metadata and shows how it will
+// Command cropmark checks a page's link-preview metadata and shows how it will
 // render when pasted into common apps.
 package main
 
@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/report"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/report"
 )
 
 // version is set at build time by goreleaser (-X main.version=...).
@@ -40,18 +40,18 @@ const (
 	exitUsage = 2 // bad arguments or an I/O error
 )
 
-const usage = `ogpeek: see how your link will look before you share it.
+const usage = `cropmark: see how your link will look before you share it.
 
 Usage:
-  ogpeek [flags] <url>...
-  ogpeek [flags] --dir <folder>
-  ogpeek serve [flags]          run the web page on this machine
+  cropmark [flags] <url>...
+  cropmark [flags] --dir <folder>
+  cropmark serve [flags]          run the web page on this machine
 
 Examples:
-  ogpeek example.com
-  ogpeek --html report.html https://example.com/blog/post
-  ogpeek --fix example.com
-  ogpeek --dir ./dist --base https://example.com --strict
+  cropmark example.com
+  cropmark --html report.html https://example.com/blog/post
+  cropmark --fix example.com
+  cropmark --dir ./dist --base https://example.com --strict
 
 Flags:
 `
@@ -68,7 +68,7 @@ type config struct {
 
 func parseArgs(args []string, stderr io.Writer) (*config, error) {
 	c := &config{}
-	fs := flag.NewFlagSet("ogpeek", flag.ContinueOnError)
+	fs := flag.NewFlagSet("cropmark", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() {
 		fmt.Fprint(stderr, usage)
@@ -89,7 +89,7 @@ func parseArgs(args []string, stderr io.Writer) (*config, error) {
 	fs.IntVar(&c.maxRedirects, "max-redirects", fetch.DefaultMaxRedirects, "redirects to follow before giving up")
 	fs.BoolVar(&c.ver, "version", false, "print version and exit")
 
-	// Allow flags after positional arguments: ogpeek example.com --json
+	// Allow flags after positional arguments: cropmark example.com --json
 	for {
 		if err := fs.Parse(args); err != nil {
 			return nil, err
@@ -141,12 +141,12 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, tty bool)
 		return exitOK
 	}
 	if err != nil {
-		fmt.Fprintln(stderr, "ogpeek:", err)
+		fmt.Fprintln(stderr, "cropmark:", err)
 		return exitUsage
 	}
 	v := getVersion()
 	if c.ver {
-		fmt.Fprintln(stdout, "ogpeek", v)
+		fmt.Fprintln(stdout, "cropmark", v)
 		return exitOK
 	}
 
@@ -157,11 +157,11 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, tty bool)
 	if c.dir != "" {
 		results, err = inspect.Dir(c.dir, c.base, opts)
 		if err != nil {
-			fmt.Fprintln(stderr, "ogpeek:", err)
+			fmt.Fprintln(stderr, "cropmark:", err)
 			return exitUsage
 		}
 		if len(results) == 0 {
-			fmt.Fprintf(stderr, "ogpeek: no .html files under %s\n", c.dir)
+			fmt.Fprintf(stderr, "cropmark: no .html files under %s\n", c.dir)
 			return exitUsage
 		}
 	} else {
@@ -170,7 +170,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, tty bool)
 
 	if c.htmlOut != "" {
 		if err := writeHTML(c.htmlOut, results, v, c.strict); err != nil {
-			fmt.Fprintln(stderr, "ogpeek:", err)
+			fmt.Fprintln(stderr, "cropmark:", err)
 			return exitUsage
 		}
 	}
@@ -188,7 +188,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, tty bool)
 		}
 	}
 	if err != nil {
-		fmt.Fprintln(stderr, "ogpeek:", err)
+		fmt.Fprintln(stderr, "cropmark:", err)
 		return exitUsage
 	}
 	if !report.OK(results, c.strict) {

@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/parse"
 )
 
 // Level is a finding's severity.

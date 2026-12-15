@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/guard"
+	"github.com/jordanotomu/cropmark/internal/guard"
 )
 
 const publicIP = "93.184.216.34"
@@ -111,10 +111,10 @@ func TestCheck(t *testing.T) {
 	s := newSite(t, dns{"ok.example": publicIP}, serve("http://ok.example/og.jpg"))
 	w := s.get("http://ok.example/")
 	want(t, w, 200, "<!doctype html>", "Field Notes", "data:image/jpeg;base64,", `value="http://ok.example/"`, "Facebook")
-	if got := w.Header().Get("X-Ogpeek-Read"); got != "" {
-		t.Errorf("X-Ogpeek-Read = %q for a page that was read", got)
+	if got := w.Header().Get("X-Cropmark-Read"); got != "" {
+		t.Errorf("X-Cropmark-Read = %q for a page that was read", got)
 	}
-	part := s.get("http://ok.example/", "X-Ogpeek-Part", "main")
+	part := s.get("http://ok.example/", "X-Cropmark-Part", "main")
 	if strings.Contains(part.Body.String(), "<!doctype") || !strings.Contains(part.Body.String(), "Field Notes") {
 		t.Error("the fragment should be the result alone")
 	}
@@ -164,7 +164,7 @@ func TestRefusesUnsafeLinks(t *testing.T) {
 			if s.hits.Load() != 0 {
 				t.Error("a request was sent")
 			}
-			if w.Header().Get("X-Ogpeek-Read") != "no" {
+			if w.Header().Get("X-Cropmark-Read") != "no" {
 				t.Error("the script is not told that the link could not be read")
 			}
 			for _, leak := range []string{"10.0.0.5", "10.9.8.7", "dial", "lookup"} {
@@ -381,7 +381,7 @@ func TestOnlyVisitsStartChecks(t *testing.T) {
 		"a frame on another site":         {[]string{"Sec-Fetch-Site", "cross-site", "Sec-Fetch-Dest", "iframe"}, false, 403, false},
 		"a script on another site":        {[]string{"Sec-Fetch-Site", "cross-site", "Sec-Fetch-Dest", "empty"}, false, 403, false},
 		"prefetch":                        {[]string{"Sec-Purpose", "prefetch;prerender"}, false, 403, false},
-		"ogpeek checking ogpeek":          {[]string{"User-Agent", "ogpeek/1.0 (+https://github.com/jordanotomu/ogpeek)"}, false, 403, false},
+		"cropmark checking cropmark":      {[]string{"User-Agent", "cropmark/1.0 (+https://github.com/jordanotomu/cropmark)"}, false, 403, false},
 		"a link, on a private server":     {[]string{"Sec-Fetch-Site", "cross-site", "Sec-Fetch-Dest", "document"}, true, 200, false},
 	}
 	for name, tt := range tests {

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jordanotomu/ogpeek/internal/testsite"
+	"github.com/jordanotomu/cropmark/internal/testsite"
 )
 
 // warnOnlyServer serves a page whose only problem is a missing twitter:card,
@@ -69,7 +69,7 @@ func TestRun(t *testing.T) {
 		stderr   []string
 		check    func(t *testing.T, stdout string)
 	}{
-		{name: "version", args: []string{"--version"}, wantCode: 0, stdout: []string{"ogpeek dev"}},
+		{name: "version", args: []string{"--version"}, wantCode: 0, stdout: []string{"cropmark dev"}},
 		{name: "help", args: []string{"-h"}, wantCode: 0, stderr: []string{"Usage:", "--strict", "Exit status"}},
 		{name: "no args", args: nil, wantCode: 2, stderr: []string{"no URL given"}},
 		{name: "url and dir", args: []string{"--dir", ".", "example.com"}, wantCode: 2, stderr: []string{"not both"}},
@@ -91,7 +91,7 @@ func TestRun(t *testing.T) {
 			"Your link works, but X gets no picture.", "- <meta name=\"twitter:image\"", "+ <meta name=\"twitter:card\" content=\"summary_large_image\">", "Replace: "}},
 		{name: "fix with nothing to fix", args: []string{"--fix", site.URL + "/"}, wantCode: 0, stdout: []string{"No tags to change."}},
 		{name: "fix and json", args: []string{"--fix", "--json", "example.com"}, wantCode: 2, stderr: []string{"without --json"}},
-		{name: "dir mode", args: []string{"--dir", testsite.Dir()}, wantCode: 1, stdout: []string{"2 targets", "offline as https://ogpeek.example/"}},
+		{name: "dir mode", args: []string{"--dir", testsite.Dir()}, wantCode: 1, stdout: []string{"2 targets", "offline as https://cropmark.example/"}},
 		{name: "json after url", args: []string{site.URL + "/", "--json"}, wantCode: 0, check: func(t *testing.T, out string) {
 			var doc struct {
 				OK      bool `json:"ok"`
@@ -111,7 +111,7 @@ func TestRun(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if !bytes.Contains(b, []byte("ogpeek report")) || !bytes.Contains(b, []byte("data:image/jpeg;base64,")) {
+			if !bytes.Contains(b, []byte("cropmark report")) || !bytes.Contains(b, []byte("data:image/jpeg;base64,")) {
 				t.Error("report incomplete")
 			}
 		}},

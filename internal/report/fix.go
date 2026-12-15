@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/proof"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/proof"
 )
 
 // Fix writes the short answer for each result: the sentence that says what is

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/rules"
-	"github.com/jordanotomu/ogpeek/internal/testsite"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/testsite"
 )
 
 func level(r *Result, label string) (rules.Level, string, bool) {
@@ -160,10 +160,10 @@ func TestDir(t *testing.T) {
 	broken, home := results[0], results[1]
 
 	// Without --base, each page's origin comes from its og:url.
-	if home.URL != "https://ogpeek.example/" || broken.URL != "https://ogpeek.example/blog/broken/" {
+	if home.URL != "https://cropmark.example/" || broken.URL != "https://cropmark.example/blog/broken/" {
 		t.Errorf("page URLs: %q, %q", home.URL, broken.URL)
 	}
-	// og:url's origin (https://ogpeek.example) is mapped into the folder.
+	// og:url's origin (https://cropmark.example) is mapped into the folder.
 	if p := home.Images[0]; p.Local == "" || !p.OK() || p.Resp.Image.Width != 1200 {
 		t.Errorf("home image not read from disk: %+v", p)
 	}

@@ -49,7 +49,7 @@ type Image struct {
 	Height    int    `json:"height,omitempty"` // declared, not measured
 }
 
-// Meta is everything ogpeek reads from a page.
+// Meta is everything cropmark reads from a page.
 type Meta struct {
 	BaseURL      string   `json:"base_url"`
 	Lang         string   `json:"lang,omitempty"`

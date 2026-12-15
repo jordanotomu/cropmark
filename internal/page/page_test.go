@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/imgsize"
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/parse"
-	"github.com/jordanotomu/ogpeek/internal/proof"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/imgsize"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/proof"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 func TestSafeColor(t *testing.T) {
@@ -54,7 +54,7 @@ func TestStylesheetUsesTokens(t *testing.T) {
 // The page's own preview must pass the tool's own checks.
 func TestOwnTags(t *testing.T) {
 	var b bytes.Buffer
-	if err := Write(&b, Index{Base: "https://ogpeek.example"}, false); err != nil {
+	if err := Write(&b, Index{Base: "https://cropmark.example"}, false); err != nil {
 		t.Fatal(err)
 	}
 	m, err := parse.Parse(&b, nil)
@@ -66,7 +66,7 @@ func TestOwnTags(t *testing.T) {
 		t.Fatal(err)
 	}
 	in := &rules.Input{Offline: true, Meta: m, Probes: map[string]*rules.Probe{
-		"https://ogpeek.example/card.png": {Resp: &fetch.Response{Status: 200, ContentType: "image/png", Size: int64(len(card)), Image: &info}},
+		"https://cropmark.example/card.png": {Resp: &fetch.Response{Status: 200, ContentType: "image/png", Size: int64(len(card)), Image: &info}},
 	}}
 	for _, f := range rules.Evaluate(in) {
 		if f.Level >= rules.Warn {

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/parse"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // Change replaces, adds or removes one tag.

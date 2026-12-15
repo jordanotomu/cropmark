@@ -5,8 +5,8 @@
 
   Tags to change
     - <meta property="og:image" content="square.png">
-    + <meta property="og:image" content="https://ogpeek.example/your-picture.jpg">
-    - <meta name="twitter:image" content="https://ogpeek.example/missing.jpg">
+    + <meta property="og:image" content="https://cropmark.example/your-picture.jpg">
+    - <meta name="twitter:image" content="https://cropmark.example/missing.jpg">
       X uses og:image when twitter:image is not there.
     - <meta name="twitter:card" content="large">
     + <meta name="twitter:card" content="summary_large_image">
@@ -14,8 +14,8 @@
     - <meta property="og:title" content="Why previews break">
     + <meta property="og:title" content="The same title, shortened">
       89 characters now. Aim for 70 or fewer.
-    - <link rel="canonical" href="https://ogpeek.example/blog/broken">
-    + <link rel="canonical" href="https://ogpeek.example/blog/broken/">
+    - <link rel="canonical" href="https://cropmark.example/blog/broken">
+    + <link rel="canonical" href="https://cropmark.example/blog/broken/">
       The canonical link and og:url should name the same address.
     - <meta name="og:type" content="article">
     + <meta property="og:type" content="article">
@@ -30,6 +30,6 @@
 ../../testdata/site/index.html
 
   Your link looks right, but Facebook cuts the description short.
-  No tag is wrong. About 95 characters fit, so make sure the start makes sense on its own.
+  No tag is wrong. About 92 characters fit, so make sure the start makes sense on its own.
 
   No tags to change.

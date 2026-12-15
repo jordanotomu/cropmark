@@ -1,10 +1,10 @@
 package rules
 
-// This file is the single source of truth for every number ogpeek checks
+// This file is the single source of truth for every number cropmark checks
 // against. Platforms change their unfurlers without notice and most never
 // publish limits, so treat everything here as commonly cited guidance, not
 // an official spec. Each value says where it comes from; values marked
-// HEURISTIC are ogpeek's own judgement and are deliberately conservative.
+// HEURISTIC are cropmark's own judgement and are deliberately conservative.
 
 // Limits holds the thresholds used by the checks.
 var Limits = struct {

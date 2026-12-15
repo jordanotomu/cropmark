@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/page"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/page"
 )
 
 // HTML writes a self-contained report: the same page the web version draws,
@@ -19,6 +19,6 @@ func HTML(w io.Writer, results []*inspect.Result, version string, strict bool) e
 	if strict {
 		gate += " (strict)"
 	}
-	footer := fmt.Sprintf("%s checked, %s. ogpeek %s.", plural(len(results), "page", "pages"), gate, strings.TrimSpace(version))
+	footer := fmt.Sprintf("%s checked, %s. cropmark %s.", plural(len(results), "page", "pages"), gate, strings.TrimSpace(version))
 	return page.Report(w, results, version, footer)
 }

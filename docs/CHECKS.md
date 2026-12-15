@@ -1,6 +1,6 @@
 # What is checked
 
-Apps change their previews without saying so, and most publish no limits. Every number lives in one file, [`internal/rules/limits.go`](../internal/rules/limits.go), with a comment on its source. Treat them as commonly cited guidance. The ones marked *heuristic* are ogpeek's own judgement.
+Apps change their previews without saying so, and most publish no limits. Every number lives in one file, [`internal/rules/limits.go`](../internal/rules/limits.go), with a comment on its source. Treat them as commonly cited guidance. The ones marked *heuristic* are cropmark's own judgement.
 
 | Check | Fails when | Warns when | Basis |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ These are notes only and never fail a check: one redirect, a missing `og:site_na
 
 Every app shows small pictures as a square cut from the middle. The lines of text each card keeps are in the same file.
 
-Apps cut text by width, not by counting letters. ogpeek estimates the width from the letter widths of Helvetica, so "ILLINI" and "WOMBAT" are treated differently and Japanese text is measured as full-width. The result can be a word off.
+Apps cut text by width, not by counting letters. cropmark estimates the width from the letter widths of Helvetica, so "ILLINI" and "WOMBAT" are treated differently and Japanese text is measured as full-width. The result can be a word off.
 
 The cards are generic drawings with text labels, not screenshots of the apps.
 
@@ -51,5 +51,5 @@ The cards are generic drawings with text labels, not screenshots of the apps.
 - JPEGs that rely on an EXIF rotation flag are measured and drawn unrotated.
 - AVIF pictures are recognized but not measured.
 - Pages that are not UTF-8 are read as if they were.
-- Slack prefers oEmbed when a site offers it. ogpeek does not read oEmbed.
+- Slack prefers oEmbed when a site offers it. cropmark does not read oEmbed.
 - A picture over 25 megapixels is measured, but only its outline is drawn.

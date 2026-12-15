@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // JSONReport is the document written by --json.
@@ -27,7 +27,7 @@ func JSON(w io.Writer, results []*inspect.Result, version string, strict bool) e
 	enc.SetIndent("", "  ")
 	enc.SetEscapeHTML(false)
 	return enc.Encode(JSONReport{
-		Tool:    "ogpeek",
+		Tool:    "cropmark",
 		Version: version,
 		OK:      OK(results, strict),
 		Strict:  strict,

@@ -10,20 +10,20 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/web"
+	"github.com/jordanotomu/cropmark/internal/web"
 )
 
-const serveUsage = `ogpeek serve: run the ogpeek page on this machine.
+const serveUsage = `cropmark serve: run the cropmark page on this machine.
 
 Usage:
-  ogpeek serve [flags]
+  cropmark serve [flags]
 
 Flags:
 `
 
 // serve runs the web page until ctx is cancelled.
 func serve(ctx context.Context, args []string, stdout, stderr io.Writer) int {
-	fs := flag.NewFlagSet("ogpeek serve", flag.ContinueOnError)
+	fs := flag.NewFlagSet("cropmark serve", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() {
 		fmt.Fprint(stderr, serveUsage)
@@ -37,7 +37,7 @@ func serve(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		return exitUsage
 	}
 	fail := func(err error) int {
-		fmt.Fprintln(stderr, "ogpeek:", err)
+		fmt.Fprintln(stderr, "cropmark:", err)
 		return exitUsage
 	}
 	if fs.NArg() > 0 {
@@ -61,7 +61,7 @@ func serve(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		IdleTimeout:       60 * time.Second,
 		MaxHeaderBytes:    32 << 10,
 	}
-	fmt.Fprintf(stdout, "ogpeek is at http://%s/  (Ctrl-C to stop)\n", ln.Addr())
+	fmt.Fprintf(stdout, "cropmark is at http://%s/  (Ctrl-C to stop)\n", ln.Addr())
 	done := make(chan error, 1)
 	go func() { done <- srv.Serve(ln) }()
 	select {

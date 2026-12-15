@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/parse"
 )
 
 // checks run in this order; the order is the order of the report.

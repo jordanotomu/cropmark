@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/jordanotomu/ogpeek/internal/web"
+	"github.com/jordanotomu/cropmark/internal/web"
 )
 
 // Handler returns the site with the settings for a server behind Vercel's

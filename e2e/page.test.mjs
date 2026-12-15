@@ -121,7 +121,7 @@ test("the crop drawn on the proof is the crop on the card", async ({ page }) => 
 
 test("a check from the keyboard alone", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Tab"); // ogpeek
+  await page.keyboard.press("Tab"); // cropmark
   await page.keyboard.press("Tab"); // the link
   await page.keyboard.type(`${site}/summary`);
   await page.keyboard.press("Enter");
@@ -185,7 +185,7 @@ test("a refused link is explained and marked", async ({ page }) => {
   expect(axe.violations.filter((v) => ["serious", "critical"].includes(v.impact))).toEqual([]);
 });
 
-test("ogpeek itself is unreachable", async ({ page }) => {
+test("cropmark itself is unreachable", async ({ page }) => {
   await page.goto("/");
   await page.route("**/?url=*", (route) => route.abort());
   await page.getByLabel("Link to check").fill("example.com");

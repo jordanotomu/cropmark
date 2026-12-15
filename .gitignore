@@ -1,6 +1,6 @@
 /bin/
 /dist/
-/ogpeek
+/cropmark
 *.test
 *.out
 coverage.*

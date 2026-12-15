@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // TextOptions controls the terminal report.
@@ -59,7 +59,7 @@ func Text(w io.Writer, results []*inspect.Result, o TextOptions) error {
 }
 
 func writeResult(b *strings.Builder, p painter, r *inspect.Result, o TextOptions) {
-	fmt.Fprintf(b, "%s  %s\n", p.paint(bold, "ogpeek"), p.paint(bold, r.Target))
+	fmt.Fprintf(b, "%s  %s\n", p.paint(bold, "cropmark"), p.paint(bold, r.Target))
 	if r.Page != nil && r.Page.Status != 0 {
 		hops := ""
 		if n := len(r.Page.Redirects); n > 0 {

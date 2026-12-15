@@ -1,4 +1,4 @@
-// Package web serves the ogpeek page. One handler backs both `ogpeek serve`
+// Package web serves the cropmark page. One handler backs both `cropmark serve`
 // and the function in /api, and every link it opens goes through
 // internal/guard.
 package web
@@ -17,11 +17,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/guard"
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/page"
-	"github.com/jordanotomu/ogpeek/internal/proof"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/guard"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/page"
+	"github.com/jordanotomu/cropmark/internal/proof"
 )
 
 // Caps for one check. They are tighter than the command line's, because the
@@ -257,7 +257,7 @@ const (
 // the web can ask for one. Browsers say where a request came from, so only a
 // visit counts: not an <img>, a frame, a script or a prefetch.
 func (h *Handler) source(r *http.Request) source {
-	if strings.HasPrefix(r.UserAgent(), "ogpeek/") {
+	if strings.HasPrefix(r.UserAgent(), "cropmark/") {
 		return ignore // a link to ourselves that links to ourselves, and so on
 	}
 	if strings.Contains(r.Header.Get("Sec-Purpose"), "prefetch") || r.Header.Get("Purpose") == "prefetch" {
@@ -297,7 +297,7 @@ func (h *Handler) write(w http.ResponseWriter, r *http.Request, status int, in p
 	if in.Proof == nil && in.Result != nil {
 		in.Proof = proof.Build(in.Result)
 	}
-	fragment := r.Header.Get("X-Ogpeek-Part") == "main"
+	fragment := r.Header.Get("X-Cropmark-Part") == "main"
 	var b bytes.Buffer
 	if err := page.Write(&b, in, fragment); err != nil {
 		http.Error(w, "the page could not be drawn", http.StatusInternalServerError)
@@ -305,9 +305,9 @@ func (h *Handler) write(w http.ResponseWriter, r *http.Request, status int, in p
 	}
 	head := w.Header()
 	head.Set("Content-Type", "text/html; charset=utf-8")
-	head.Add("Vary", "X-Ogpeek-Part")
+	head.Add("Vary", "X-Cropmark-Part")
 	if in.Proof != nil && in.Proof.State == proof.Unread {
-		head.Set("X-Ogpeek-Read", "no")
+		head.Set("X-Cropmark-Read", "no")
 	}
 	if head.Get("Cache-Control") == "" {
 		head.Set("Cache-Control", "public, max-age=0, must-revalidate")

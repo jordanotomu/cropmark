@@ -45,7 +45,7 @@
     main.innerHTML = html;
     ready();
     const headline = document.getElementById("headline");
-    document.title = input.value ? `${headline.textContent} ogpeek` : home;
+    document.title = input.value ? `${headline.textContent} cropmark` : home;
     return headline;
   };
 
@@ -72,9 +72,9 @@
     let html;
     let bad = false;
     try {
-      const response = await fetch(address, { headers: { "X-Ogpeek-Part": "main" }, signal: mine.signal });
+      const response = await fetch(address, { headers: { "X-Cropmark-Part": "main" }, signal: mine.signal });
       html = await response.text();
-      bad = response.headers.get("X-Ogpeek-Read") === "no";
+      bad = response.headers.get("X-Cropmark-Read") === "no";
     } catch {
       if (mine.signal.aborted) return;
     } finally {
@@ -89,7 +89,7 @@
     if (html === undefined) {
       const headline = document.getElementById("headline");
       headline.textContent = "The check did not finish.";
-      main.querySelector("[data-wait]").textContent = "The connection to ogpeek dropped. Check that you are online, then try again.";
+      main.querySelector("[data-wait]").textContent = "The connection to cropmark dropped. Check that you are online, then try again.";
       main.querySelector(".side").replaceChildren();
       headline.focus();
       return;

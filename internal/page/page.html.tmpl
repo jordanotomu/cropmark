@@ -11,8 +11,8 @@
 <meta name="robots" content="noindex">
 {{- end}}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ogpeek">
-<meta property="og:title" content="ogpeek: see a link’s preview before you share it">
+<meta property="og:site_name" content="cropmark">
+<meta property="og:title" content="cropmark: see a link’s preview before you share it">
 <meta property="og:description" content="{{.About}}">
 {{- if .Base}}
 <meta property="og:url" content="{{.Base}}/">
@@ -31,7 +31,7 @@
 </head>
 <body class="page" data-title="{{.Home}}">
 <header class="bar">
-  <a class="brand" href="/">ogpeek</a>
+  <a class="brand" href="/">cropmark</a>
   <form action="/" method="get" role="search">
     <label class="vh" for="url">Link to check</label>
     <input id="url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="2048" required placeholder="Paste a link" value="{{.URL}}"{{if .Invalid}} aria-invalid="true" aria-describedby="headline"{{end}}>
@@ -114,8 +114,8 @@
 
 {{define "fine"}}
       <p class="fine">Crops and text limits are close estimates. Apps change them without saying so, and the real preview can differ a little.</p>
-      <p class="fine">The ogpeek server opens the link and redraws its picture for you, so the site sees the server and not your browser.</p>
-      <p class="fine"><a href="https://github.com/jordanotomu/ogpeek">Source code</a></p>
+      <p class="fine">The cropmark server opens the link and redraws its picture for you, so the site sees the server and not your browser.</p>
+      <p class="fine"><a href="https://github.com/jordanotomu/cropmark">Source code</a></p>
 {{end}}
 
 {{define "result"}}{{$r := .}}
@@ -284,13 +284,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="ogpeek {{.Version}}">
-<title>ogpeek report</title>
+<meta name="generator" content="cropmark {{.Version}}">
+<title>cropmark report</title>
 <style>{{.CSS}}</style>
 </head>
 <body class="report">
 {{- range .Results}}
-<header class="bar"><b class="brand">ogpeek</b><p class="address">{{.Address}}</p><span class="gate">{{.Counts}}</span></header>
+<header class="bar"><b class="brand">cropmark</b><p class="address">{{.Address}}</p><span class="gate">{{.Counts}}</span></header>
 {{template "result" .}}
 {{- end}}
 <footer class="end-note"><p class="fine">{{.Footer}}</p><p class="fine">Crops and text limits are close estimates. Apps change them without saying so, and the real preview can differ a little.</p></footer>

@@ -18,7 +18,7 @@ import (
 	"golang.org/x/image/draw"
 	"golang.org/x/image/webp"
 
-	"github.com/jordanotomu/ogpeek/internal/imgsize"
+	"github.com/jordanotomu/cropmark/internal/imgsize"
 )
 
 // MaxPixels is the largest picture that will be decoded. A decoder holds the

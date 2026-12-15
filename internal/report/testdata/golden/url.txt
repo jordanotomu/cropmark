@@ -1,11 +1,11 @@
-ogpeek  http://127.0.0.1:PORT/old
+cropmark  http://127.0.0.1:PORT/old
         → http://127.0.0.1:PORT/  200 text/html · 1 redirect
 
   Preview
     title        See how your link will look before you share it
-    description  ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in …
+    description  cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card i…
     image        http://127.0.0.1:PORT/og.png  1200×630 png 15 KiB
-    site         ogpeek demo · 127.0.0.1
+    site         cropmark demo · 127.0.0.1
     card         summary_large_image
 
   Checks
@@ -13,11 +13,11 @@ ogpeek  http://127.0.0.1:PORT/old
     INFO  redirects              1 hop: http://127.0.0.1:PORT/old (301) → http://127.0.0.1:PORT/
     PASS  og:title               "See how your link will look before you share it"
     PASS  og:title length        47 characters
-    PASS  og:description         "ogpeek checks Open Graph and Twitter/X card tags, measures …"
-    PASS  og:description length  108 characters
+    PASS  og:description         "cropmark checks Open Graph and Twitter/X card tags, measure…"
+    PASS  og:description length  110 characters
     PASS  og:type                "website"
     PASS  og:url                 http://127.0.0.1:PORT/
-    PASS  og:site_name           "ogpeek demo"
+    PASS  og:site_name           "cropmark demo"
     PASS  twitter:card           summary_large_image
     PASS  og:image               http://127.0.0.1:PORT/og.png
     INFO  og:image URL           http on a local server; make sure production uses https
@@ -32,7 +32,7 @@ ogpeek  http://127.0.0.1:PORT/old
 
   18 passed · 0 warnings · 0 failed · 2 notes
 
-ogpeek  http://127.0.0.1:PORT/blog/broken/
+cropmark  http://127.0.0.1:PORT/blog/broken/
         → http://127.0.0.1:PORT/blog/broken/  200 text/html
 
   Preview

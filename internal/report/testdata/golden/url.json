@@ -1,5 +1,5 @@
 {
-  "tool": "ogpeek",
+  "tool": "cropmark",
   "version": "test",
   "ok": false,
   "strict": true,
@@ -30,7 +30,7 @@
         "base_url": "http://127.0.0.1:PORT/",
         "lang": "en",
         "titles": [
-          "ogpeek demo: a page with a healthy preview"
+          "cropmark demo: a page with a healthy preview"
         ],
         "descriptions": [
           "A fixture page with every link-preview tag in place."
@@ -66,7 +66,7 @@
           },
           {
             "key": "og:site_name",
-            "value": "ogpeek demo",
+            "value": "cropmark demo",
             "attr": "property"
           },
           {
@@ -76,7 +76,7 @@
           },
           {
             "key": "og:description",
-            "value": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+            "value": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
             "attr": "property"
           },
           {
@@ -101,7 +101,7 @@
           },
           {
             "key": "og:image:alt",
-            "value": "The word ogpeek in black on yellow, inside a thin black frame",
+            "value": "The word cropmark in black on yellow, inside a thin black frame",
             "attr": "property"
           },
           {
@@ -115,7 +115,7 @@
             "source": "og:image",
             "raw": "http://127.0.0.1:PORT/og.png",
             "url": "http://127.0.0.1:PORT/og.png",
-            "alt": "The word ogpeek in black on yellow, inside a thin black frame",
+            "alt": "The word cropmark in black on yellow, inside a thin black frame",
             "width": 1200,
             "height": 630
           }
@@ -130,7 +130,7 @@
             "final_url": "http://127.0.0.1:PORT/og.png",
             "status": 200,
             "content_type": "image/png",
-            "size": 15064,
+            "size": 15118,
             "size_from_header": true,
             "image": {
               "format": "png",
@@ -186,13 +186,13 @@
           "id": "og:description",
           "label": "og:description",
           "level": "pass",
-          "message": "\"ogpeek checks Open Graph and Twitter/X card tags, measures …\""
+          "message": "\"cropmark checks Open Graph and Twitter/X card tags, measure…\""
         },
         {
           "id": "description.length",
           "label": "og:description length",
           "level": "pass",
-          "message": "108 characters"
+          "message": "110 characters"
         },
         {
           "id": "og:type",
@@ -210,7 +210,7 @@
           "id": "og:site_name",
           "label": "og:site_name",
           "level": "pass",
-          "message": "\"ogpeek demo\""
+          "message": "\"cropmark demo\""
         },
         {
           "id": "twitter:card",
@@ -291,7 +291,7 @@
           "name": "iMessage-style",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "site_name": "ogpeek demo",
+          "site_name": "cropmark demo",
           "domain": "127.0.0.1",
           "image_url": "http://127.0.0.1:PORT/og.png",
           "image_from": "og:image",
@@ -308,9 +308,9 @@
           "name": "X / Twitter",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
+          "site_name": "cropmark demo",
           "domain": "127.0.0.1",
           "image_url": "http://127.0.0.1:PORT/og.png",
           "image_from": "og:image",
@@ -326,7 +326,7 @@
           "name": "LinkedIn",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "site_name": "ogpeek demo",
+          "site_name": "cropmark demo",
           "domain": "127.0.0.1",
           "image_url": "http://127.0.0.1:PORT/og.png",
           "image_from": "og:image",
@@ -342,9 +342,9 @@
           "name": "Slack",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
+          "site_name": "cropmark demo",
           "domain": "127.0.0.1",
           "image_url": "http://127.0.0.1:PORT/og.png",
           "image_from": "og:image",
@@ -361,9 +361,9 @@
           "name": "Discord",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
+          "site_name": "cropmark demo",
           "domain": "127.0.0.1",
           "image_url": "http://127.0.0.1:PORT/og.png",
           "image_from": "og:image",
@@ -380,9 +380,9 @@
           "name": "Facebook",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
+          "site_name": "cropmark demo",
           "domain": "127.0.0.1",
           "image_url": "http://127.0.0.1:PORT/og.png",
           "image_from": "og:image",

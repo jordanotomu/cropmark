@@ -1,4 +1,4 @@
-module github.com/jordanotomu/ogpeek
+module github.com/jordanotomu/cropmark
 
 go 1.26.0
 

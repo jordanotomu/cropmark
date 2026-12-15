@@ -22,6 +22,8 @@ var (
 
 // A 5x7 pixel font, just the letters the fixtures need.
 var glyphs = map[rune]string{
+	'M': "#...###.###.#.##.#.##...##...##...#",
+	'A': ".###.#...##...#######...##...##...#",
 	'O': ".###.#...##...##...##...##...#.###.",
 	'G': ".###.#...##....#.####...##...#.###.",
 	'P': "####.#...##...#####.#....#....#....",
@@ -84,7 +86,7 @@ func main() {
 	og := image.NewRGBA(image.Rect(0, 0, 1200, 630))
 	fill(og, og.Bounds(), field)
 	frame(og, og.Bounds().Inset(36), 6, ink)
-	text(og, "OGPEEK", (1200-textWidth("OGPEEK", 14))/2, 220, 14, ink)
+	text(og, "CROPMARK", (1200-textWidth("CROPMARK", 14))/2, 220, 14, ink)
 	text(og, "LINK PREVIEW CHECK", (1200-textWidth("LINK PREVIEW CHECK", 5))/2, 370, 5, ink)
 	save(filepath.Join(dir, "og.png"), og)
 

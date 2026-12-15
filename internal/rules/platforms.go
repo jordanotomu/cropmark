@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/parse"
 )
 
 // Card is what one platform's preview would show, resolved from the

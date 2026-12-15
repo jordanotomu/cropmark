@@ -10,10 +10,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/guard"
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/guard"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // Explain says in plain words why an address could not be opened. It never
@@ -30,10 +30,10 @@ func Explain(err error) (headline, detail string) {
 	switch {
 	case errors.Is(err, guard.ErrAddress):
 		return "That address is not on the public internet.",
-			"This page only opens public sites. To check one on your own machine or network, run “ogpeek serve --allow-private” there."
+			"This page only opens public sites. To check one on your own machine or network, run “cropmark serve --allow-private” there."
 	case errors.Is(err, guard.ErrPort):
 		return "That link uses an unusual port.",
-			"This page only opens the standard web ports, 80 and 443. To check a development server, run “ogpeek serve --allow-private” on your own machine."
+			"This page only opens the standard web ports, 80 and 443. To check a development server, run “cropmark serve --allow-private” on your own machine."
 	case errors.Is(err, guard.ErrScheme):
 		return "That is not a web link.", "Paste an address that starts with http:// or https://."
 	case errors.Is(err, guard.ErrCredentials):

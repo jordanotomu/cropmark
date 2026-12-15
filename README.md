@@ -1,27 +1,27 @@
-# ogpeek
+# cropmark
 
-ogpeek shows how a link's preview will look in six apps, what gets cropped or cut off, and which tags to change.
+cropmark shows how a link's preview will look in six apps, what gets cropped or cut off, and which tags to change.
 
-![The ogpeek page checking jordanotomu.com. The preview picture has a red square drawn on it where apps crop it, beside six small cards and the tags to change.](docs/page.png)
+![The cropmark page checking jordanotomu.com. The preview picture has a red square drawn on it where apps crop it, beside six small cards and the tags to change.](docs/page.png)
 
 ## Try it
 
 You need [Go](https://go.dev/dl/) 1.26 or newer.
 
 ```sh
-go install github.com/jordanotomu/ogpeek/cmd/ogpeek@latest
-ogpeek serve              # open http://127.0.0.1:8097 and paste a link
+go install github.com/jordanotomu/cropmark/cmd/cropmark@latest
+cropmark serve              # open http://127.0.0.1:8097 and paste a link
 ```
 
 Or stay in the terminal:
 
 ```sh
-ogpeek --fix example.com  # one sentence on what is wrong, and the tags to change
-ogpeek example.com        # every check
-ogpeek --dir ./dist       # a site you have built but not published
+cropmark --fix example.com  # one sentence on what is wrong, and the tags to change
+cropmark example.com        # every check
+cropmark --dir ./dist       # a site you have built but not published
 ```
 
-To check a site running on your own machine, use `ogpeek serve --allow-private`.
+To check a site running on your own machine, use `cropmark serve --allow-private`.
 
 ## What it does
 

@@ -1,5 +1,5 @@
 {
-  "tool": "ogpeek",
+  "tool": "cropmark",
   "version": "test",
   "ok": false,
   "strict": false,
@@ -12,11 +12,11 @@
   "results": [
     {
       "target": "../../testdata/site/blog/broken/index.html",
-      "url": "https://ogpeek.example/blog/broken/",
+      "url": "https://cropmark.example/blog/broken/",
       "file": "../../testdata/site/blog/broken/index.html",
       "offline": true,
       "meta": {
-        "base_url": "https://ogpeek.example/blog/broken/",
+        "base_url": "https://cropmark.example/blog/broken/",
         "titles": [
           "Ten reasons your link previews look broken",
           "Duplicate title"
@@ -24,8 +24,8 @@
         "canonicals": [
           {
             "rel": "canonical",
-            "href": "https://ogpeek.example/blog/broken",
-            "url": "https://ogpeek.example/blog/broken"
+            "href": "https://cropmark.example/blog/broken",
+            "url": "https://cropmark.example/blog/broken"
           }
         ],
         "tags": [
@@ -46,7 +46,7 @@
           },
           {
             "key": "og:url",
-            "value": "https://ogpeek.example/blog/broken/",
+            "value": "https://cropmark.example/blog/broken/",
             "attr": "property"
           },
           {
@@ -61,7 +61,7 @@
           },
           {
             "key": "twitter:image",
-            "value": "https://ogpeek.example/missing.jpg",
+            "value": "https://cropmark.example/missing.jpg",
             "attr": "name"
           },
           {
@@ -75,21 +75,21 @@
           {
             "source": "og:image",
             "raw": "square.png",
-            "url": "https://ogpeek.example/blog/broken/square.png"
+            "url": "https://cropmark.example/blog/broken/square.png"
           }
         ],
         "twitter_images": [
           {
             "source": "twitter:image",
-            "raw": "https://ogpeek.example/missing.jpg",
-            "url": "https://ogpeek.example/missing.jpg"
+            "raw": "https://cropmark.example/missing.jpg",
+            "url": "https://cropmark.example/missing.jpg"
           }
         ]
       },
       "images": [
         {
           "source": "og:image",
-          "url": "https://ogpeek.example/blog/broken/square.png",
+          "url": "https://cropmark.example/blog/broken/square.png",
           "local": "../../testdata/site/blog/broken/square.png",
           "response": {
             "url": "../../testdata/site/blog/broken/square.png",
@@ -107,7 +107,7 @@
         },
         {
           "source": "twitter:image",
-          "url": "https://ogpeek.example/missing.jpg",
+          "url": "https://cropmark.example/missing.jpg",
           "local": "../../testdata/site/missing.jpg",
           "response": {
             "url": "../../testdata/site/missing.jpg",
@@ -120,7 +120,7 @@
       ],
       "icon": {
         "source": "icon",
-        "url": "https://ogpeek.example/favicon.ico",
+        "url": "https://cropmark.example/favicon.ico",
         "local": "../../testdata/site/favicon.ico",
         "response": {
           "url": "../../testdata/site/favicon.ico",
@@ -165,7 +165,7 @@
           "id": "og:url",
           "label": "og:url",
           "level": "pass",
-          "message": "https://ogpeek.example/blog/broken/"
+          "message": "https://cropmark.example/blog/broken/"
         },
         {
           "id": "og:site_name",
@@ -183,7 +183,7 @@
           "id": "og:image",
           "label": "og:image",
           "level": "pass",
-          "message": "https://ogpeek.example/blog/broken/square.png"
+          "message": "https://cropmark.example/blog/broken/square.png"
         },
         {
           "id": "og:image:alt",
@@ -195,7 +195,7 @@
           "id": "image.url",
           "label": "og:image URL",
           "level": "warn",
-          "message": "relative \"square.png\" (resolves to https://ogpeek.example/blog/broken/square.png); not every scraper resolves relative image URLs"
+          "message": "relative \"square.png\" (resolves to https://cropmark.example/blog/broken/square.png); not every scraper resolves relative image URLs"
         },
         {
           "id": "image.url",
@@ -237,7 +237,7 @@
           "id": "canonical",
           "label": "canonical vs og:url",
           "level": "warn",
-          "message": "canonical https://ogpeek.example/blog/broken but og:url https://ogpeek.example/blog/broken/; shares and search may count as different pages"
+          "message": "canonical https://cropmark.example/blog/broken but og:url https://cropmark.example/blog/broken/; shares and search may count as different pages"
         },
         {
           "id": "duplicate",
@@ -273,7 +273,7 @@
           "id": "icon",
           "label": "icon",
           "level": "warn",
-          "message": "https://ogpeek.example/favicon.ico: /favicon.ico not found in ../../testdata/site; iMessage and Slack show the site icon"
+          "message": "https://cropmark.example/favicon.ico: /favicon.ico not found in ../../testdata/site; iMessage and Slack show the site icon"
         }
       ],
       "summary": {
@@ -288,15 +288,15 @@
           "name": "iMessage-style",
           "title": "Ten reasons your link previews look broken, and what to do about every single…",
           "title_from": "og:title",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/blog/broken/square.png",
           "image_from": "og:image",
           "image_width": 300,
           "image_height": 300,
           "image": true,
           "large": false,
           "twitter_card": "large",
-          "icon_url": "https://ogpeek.example/favicon.ico",
+          "icon_url": "https://cropmark.example/favicon.ico",
           "truncated": true,
           "note": "Title and domain only. Falls back to the site icon when there is no usable image."
         },
@@ -307,8 +307,8 @@
           "title_from": "og:title",
           "description": "Placed in the body by a plugin, where some scrapers never look.",
           "description_from": "og:description",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/missing.jpg",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/missing.jpg",
           "image_from": "twitter:image",
           "image": false,
           "large": false,
@@ -321,8 +321,8 @@
           "name": "LinkedIn",
           "title": "Ten reasons your link previews look broken, and what to do about every single one of them",
           "title_from": "og:title",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/blog/broken/square.png",
           "image_from": "og:image",
           "image_width": 300,
           "image_height": 300,
@@ -338,15 +338,15 @@
           "title_from": "og:title",
           "description": "Placed in the body by a plugin, where some scrapers never look.",
           "description_from": "og:description",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/blog/broken/square.png",
           "image_from": "og:image",
           "image_width": 300,
           "image_height": 300,
           "image": true,
           "large": false,
           "twitter_card": "large",
-          "icon_url": "https://ogpeek.example/favicon.ico",
+          "icon_url": "https://cropmark.example/favicon.ico",
           "note": "Prefers oEmbed when available, then preview meta tags."
         },
         {
@@ -356,8 +356,8 @@
           "title_from": "og:title",
           "description": "Placed in the body by a plugin, where some scrapers never look.",
           "description_from": "og:description",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/blog/broken/square.png",
           "image_from": "og:image",
           "image_width": 300,
           "image_height": 300,
@@ -373,8 +373,8 @@
           "title_from": "og:title",
           "description": "Placed in the body by a plugin, where some scrapers never look.",
           "description_from": "og:description",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/blog/broken/square.png",
           "image_from": "og:image",
           "image_width": 300,
           "image_height": 300,
@@ -388,14 +388,14 @@
     },
     {
       "target": "../../testdata/site/index.html",
-      "url": "https://ogpeek.example/",
+      "url": "https://cropmark.example/",
       "file": "../../testdata/site/index.html",
       "offline": true,
       "meta": {
-        "base_url": "https://ogpeek.example/",
+        "base_url": "https://cropmark.example/",
         "lang": "en",
         "titles": [
-          "ogpeek demo: a page with a healthy preview"
+          "cropmark demo: a page with a healthy preview"
         ],
         "descriptions": [
           "A fixture page with every link-preview tag in place."
@@ -406,21 +406,21 @@
         "canonicals": [
           {
             "rel": "canonical",
-            "href": "https://ogpeek.example/",
-            "url": "https://ogpeek.example/"
+            "href": "https://cropmark.example/",
+            "url": "https://cropmark.example/"
           }
         ],
         "icons": [
           {
             "rel": "icon",
             "href": "/apple-touch-icon.png",
-            "url": "https://ogpeek.example/apple-touch-icon.png",
+            "url": "https://cropmark.example/apple-touch-icon.png",
             "type": "image/png"
           },
           {
             "rel": "apple-touch-icon",
             "href": "/apple-touch-icon.png",
-            "url": "https://ogpeek.example/apple-touch-icon.png"
+            "url": "https://cropmark.example/apple-touch-icon.png"
           }
         ],
         "tags": [
@@ -431,7 +431,7 @@
           },
           {
             "key": "og:site_name",
-            "value": "ogpeek demo",
+            "value": "cropmark demo",
             "attr": "property"
           },
           {
@@ -441,17 +441,17 @@
           },
           {
             "key": "og:description",
-            "value": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+            "value": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
             "attr": "property"
           },
           {
             "key": "og:url",
-            "value": "https://ogpeek.example/",
+            "value": "https://cropmark.example/",
             "attr": "property"
           },
           {
             "key": "og:image",
-            "value": "https://ogpeek.example/og.png",
+            "value": "https://cropmark.example/og.png",
             "attr": "property"
           },
           {
@@ -466,7 +466,7 @@
           },
           {
             "key": "og:image:alt",
-            "value": "The word ogpeek in black on yellow, inside a thin black frame",
+            "value": "The word cropmark in black on yellow, inside a thin black frame",
             "attr": "property"
           },
           {
@@ -478,9 +478,9 @@
         "og_images": [
           {
             "source": "og:image",
-            "raw": "https://ogpeek.example/og.png",
-            "url": "https://ogpeek.example/og.png",
-            "alt": "The word ogpeek in black on yellow, inside a thin black frame",
+            "raw": "https://cropmark.example/og.png",
+            "url": "https://cropmark.example/og.png",
+            "alt": "The word cropmark in black on yellow, inside a thin black frame",
             "width": 1200,
             "height": 630
           }
@@ -489,14 +489,14 @@
       "images": [
         {
           "source": "og:image",
-          "url": "https://ogpeek.example/og.png",
+          "url": "https://cropmark.example/og.png",
           "local": "../../testdata/site/og.png",
           "response": {
             "url": "../../testdata/site/og.png",
             "final_url": "../../testdata/site/og.png",
             "status": 200,
             "content_type": "image/png",
-            "size": 15064,
+            "size": 15118,
             "size_from_header": true,
             "image": {
               "format": "png",
@@ -508,7 +508,7 @@
       ],
       "icon": {
         "source": "icon",
-        "url": "https://ogpeek.example/apple-touch-icon.png",
+        "url": "https://cropmark.example/apple-touch-icon.png",
         "local": "../../testdata/site/apple-touch-icon.png",
         "response": {
           "url": "../../testdata/site/apple-touch-icon.png",
@@ -541,13 +541,13 @@
           "id": "og:description",
           "label": "og:description",
           "level": "pass",
-          "message": "\"ogpeek checks Open Graph and Twitter/X card tags, measures …\""
+          "message": "\"cropmark checks Open Graph and Twitter/X card tags, measure…\""
         },
         {
           "id": "description.length",
           "label": "og:description length",
           "level": "pass",
-          "message": "108 characters"
+          "message": "110 characters"
         },
         {
           "id": "og:type",
@@ -559,13 +559,13 @@
           "id": "og:url",
           "label": "og:url",
           "level": "pass",
-          "message": "https://ogpeek.example/"
+          "message": "https://cropmark.example/"
         },
         {
           "id": "og:site_name",
           "label": "og:site_name",
           "level": "pass",
-          "message": "\"ogpeek demo\""
+          "message": "\"cropmark demo\""
         },
         {
           "id": "twitter:card",
@@ -577,7 +577,7 @@
           "id": "og:image",
           "label": "og:image",
           "level": "pass",
-          "message": "https://ogpeek.example/og.png"
+          "message": "https://cropmark.example/og.png"
         },
         {
           "id": "image.url",
@@ -631,7 +631,7 @@
           "id": "icon",
           "label": "icon",
           "level": "pass",
-          "message": "https://ogpeek.example/apple-touch-icon.png (png, 180×180)"
+          "message": "https://cropmark.example/apple-touch-icon.png (png, 180×180)"
         }
       ],
       "summary": {
@@ -646,16 +646,16 @@
           "name": "iMessage-style",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "site_name": "ogpeek demo",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/og.png",
+          "site_name": "cropmark demo",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/og.png",
           "image_from": "og:image",
           "image_width": 1200,
           "image_height": 630,
           "image": true,
           "large": true,
           "twitter_card": "summary_large_image",
-          "icon_url": "https://ogpeek.example/apple-touch-icon.png",
+          "icon_url": "https://cropmark.example/apple-touch-icon.png",
           "note": "Title and domain only. Falls back to the site icon when there is no usable image."
         },
         {
@@ -663,11 +663,11 @@
           "name": "X / Twitter",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/og.png",
+          "site_name": "cropmark demo",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/og.png",
           "image_from": "og:image",
           "image_width": 1200,
           "image_height": 630,
@@ -681,9 +681,9 @@
           "name": "LinkedIn",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "site_name": "ogpeek demo",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/og.png",
+          "site_name": "cropmark demo",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/og.png",
           "image_from": "og:image",
           "image_width": 1200,
           "image_height": 630,
@@ -697,18 +697,18 @@
           "name": "Slack",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/og.png",
+          "site_name": "cropmark demo",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/og.png",
           "image_from": "og:image",
           "image_width": 1200,
           "image_height": 630,
           "image": true,
           "large": true,
           "twitter_card": "summary_large_image",
-          "icon_url": "https://ogpeek.example/apple-touch-icon.png",
+          "icon_url": "https://cropmark.example/apple-touch-icon.png",
           "note": "Prefers oEmbed when available, then preview meta tags."
         },
         {
@@ -716,11 +716,11 @@
           "name": "Discord",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/og.png",
+          "site_name": "cropmark demo",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/og.png",
           "image_from": "og:image",
           "image_width": 1200,
           "image_height": 630,
@@ -735,11 +735,11 @@
           "name": "Facebook",
           "title": "See how your link will look before you share it",
           "title_from": "og:title",
-          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description": "cropmark checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
           "description_from": "og:description",
-          "site_name": "ogpeek demo",
-          "domain": "ogpeek.example",
-          "image_url": "https://ogpeek.example/og.png",
+          "site_name": "cropmark demo",
+          "domain": "cropmark.example",
+          "image_url": "https://cropmark.example/og.png",
           "image_from": "og:image",
           "image_width": 1200,
           "image_height": 630,

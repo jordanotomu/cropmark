@@ -15,9 +15,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/parse"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // Options controls an inspection.

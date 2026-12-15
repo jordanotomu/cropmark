@@ -14,9 +14,9 @@ import (
 	"path"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/parse"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/parse"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // State is the kind of outcome, for callers that lay out each differently.

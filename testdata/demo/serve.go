@@ -14,7 +14,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/jordanotomu/ogpeek/internal/testsite"
+	"github.com/jordanotomu/cropmark/internal/testsite"
 )
 
 func main() {

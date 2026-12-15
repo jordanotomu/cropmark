@@ -1,6 +1,6 @@
 // Package testsite serves the fixture site in testdata/site for tests and
 // the local demo. Fixture pages refer to their own origin as
-// https://ogpeek.example; the server rewrites that to its own address so
+// https://cropmark.example; the server rewrites that to its own address so
 // absolute URLs stay fetchable.
 package testsite
 
@@ -17,7 +17,7 @@ import (
 )
 
 // Origin is the placeholder origin used inside the fixture pages.
-const Origin = "https://ogpeek.example"
+const Origin = "https://cropmark.example"
 
 // Dir returns the absolute path of testdata/site.
 func Dir() string {

@@ -1,4 +1,4 @@
-// Package fetch is ogpeek's polite HTTP client. Every request has a timeout,
+// Package fetch is cropmark's polite HTTP client. Every request has a timeout,
 // a capped body, a bounded redirect chain, an identifying User-Agent and no
 // cookie jar.
 package fetch
@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/imgsize"
+	"github.com/jordanotomu/cropmark/internal/imgsize"
 )
 
 // Defaults used when an Options field is zero.
@@ -33,7 +33,7 @@ var ErrTooManyRedirects = errors.New("too many redirects")
 
 // UserAgent returns the User-Agent string for a given version.
 func UserAgent(version string) string {
-	return fmt.Sprintf("ogpeek/%s (+https://github.com/jordanotomu/ogpeek)", version)
+	return fmt.Sprintf("cropmark/%s (+https://github.com/jordanotomu/cropmark)", version)
 }
 
 // Options configures a Client.
@@ -112,7 +112,7 @@ func New(opts Options) *Client {
 	}
 	return &Client{
 		opts: opts,
-		// Jar is nil on purpose: ogpeek never stores or sends cookies.
+		// Jar is nil on purpose: cropmark never stores or sends cookies.
 		hc: &http.Client{Transport: tr, Timeout: opts.Timeout},
 	}
 }
@@ -142,7 +142,7 @@ func (c *Client) Page(ctx context.Context, rawURL string) (*Response, error) {
 
 // Image fetches an image and decodes its header. With keep set the whole
 // body (up to MaxImageBytes) is retained in Response.Body, for embedding in
-// a report; otherwise ogpeek stops reading as soon as it knows the
+// a report; otherwise cropmark stops reading as soon as it knows the
 // dimensions, provided the server sent Content-Length.
 func (c *Client) Image(ctx context.Context, rawURL string, keep bool) (*Response, error) {
 	resp, body, err := c.get(ctx, rawURL, "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5")

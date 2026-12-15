@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jordanotomu/ogpeek/internal/imgsize"
+	"github.com/jordanotomu/cropmark/internal/imgsize"
 )
 
 func pngBytes(t *testing.T, w, h int) []byte {
@@ -57,7 +57,7 @@ func TestPageHeadersAndRedirects(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := "ogpeek/1.2.3 (+https://github.com/jordanotomu/ogpeek)"; gotUA != want {
+	if want := "cropmark/1.2.3 (+https://github.com/jordanotomu/cropmark)"; gotUA != want {
 		t.Errorf("User-Agent = %q, want %q", gotUA, want)
 	}
 	if !strings.HasPrefix(gotAccept, "text/html") {

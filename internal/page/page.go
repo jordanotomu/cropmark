@@ -14,11 +14,11 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/jordanotomu/ogpeek/internal/imgsize"
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/proof"
-	"github.com/jordanotomu/ogpeek/internal/rules"
-	"github.com/jordanotomu/ogpeek/internal/thumb"
+	"github.com/jordanotomu/cropmark/internal/imgsize"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/proof"
+	"github.com/jordanotomu/cropmark/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/thumb"
 )
 
 var (
@@ -97,7 +97,7 @@ type indexView struct {
 // <main> that the script swaps in.
 func Write(w io.Writer, in Index, fragment bool) error {
 	v := indexView{
-		Home: "ogpeek: see a link’s preview before you share it", About: about, URL: in.URL, Base: in.Base, Stamp: stamp,
+		Home: "cropmark: see a link’s preview before you share it", About: about, URL: in.URL, Base: in.Base, Stamp: stamp,
 		Headline: "Paste a link to see its preview in six apps.",
 		Detail:   "You get the crop each app makes, the words it cuts off, and the exact tags to fix.",
 		Needs:    needs, Starter: proof.Starter(),
@@ -106,7 +106,7 @@ func Write(w io.Writer, in Index, fragment bool) error {
 	if p := in.Proof; p != nil {
 		v.Checked = true
 		v.Headline, v.Detail = p.Headline, p.Detail
-		v.Title = p.Headline + " ogpeek"
+		v.Title = p.Headline + " cropmark"
 		v.Invalid = p.State == proof.Unread
 		if !v.Invalid {
 			v.Result = newResult("r", in.Result, p, false)

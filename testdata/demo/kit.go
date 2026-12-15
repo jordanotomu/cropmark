@@ -13,10 +13,10 @@ import (
 	"net/http/httptest"
 	"os"
 
-	"github.com/jordanotomu/ogpeek/internal/fetch"
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/page"
-	"github.com/jordanotomu/ogpeek/internal/testsite"
+	"github.com/jordanotomu/cropmark/internal/fetch"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/page"
+	"github.com/jordanotomu/cropmark/internal/testsite"
 )
 
 const controls = `<body class="report">

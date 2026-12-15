@@ -13,7 +13,7 @@ export default defineConfig({
   },
   webServer: [
     { ...root, command: "go run testdata/demo/serve.go -addr 127.0.0.1:8098", url: "http://127.0.0.1:8098/good" },
-    { ...root, command: "go run ./cmd/ogpeek serve --allow-private --addr 127.0.0.1:8097", url: "http://127.0.0.1:8097/" },
-    { ...root, command: "go run ./cmd/ogpeek serve --addr 127.0.0.1:8096", url: "http://127.0.0.1:8096/" },
+    { ...root, command: "go run ./cmd/cropmark serve --allow-private --addr 127.0.0.1:8097", url: "http://127.0.0.1:8097/" },
+    { ...root, command: "go run ./cmd/cropmark serve --addr 127.0.0.1:8096", url: "http://127.0.0.1:8096/" },
   ],
 });

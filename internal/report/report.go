@@ -3,8 +3,8 @@
 package report
 
 import (
-	"github.com/jordanotomu/ogpeek/internal/inspect"
-	"github.com/jordanotomu/ogpeek/internal/rules"
+	"github.com/jordanotomu/cropmark/internal/inspect"
+	"github.com/jordanotomu/cropmark/internal/rules"
 )
 
 // Total sums the summaries of several results.

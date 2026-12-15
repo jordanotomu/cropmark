@@ -1,6 +1,6 @@
 # Putting it online
 
-The repository is ready for Vercel. `vercel.json` sends every request to one Go function, `api/index.go`, which runs the same handler as `ogpeek serve`. Nothing has been deployed yet.
+The repository is ready for Vercel. `vercel.json` sends every request to one Go function, `api/index.go`, which runs the same handler as `cropmark serve`. Nothing has been deployed yet.
 
 1. In Vercel, import the GitHub repository. Leave the framework as "Other" and change no build settings.
 2. Keep "Automatically expose System Environment Variables" on. The page uses the production address for its own preview tags.
@@ -16,4 +16,4 @@ Deploy from Git. A build made on a Mac with `vercel build` compiles, but its out
 
 ## Another host
 
-`ogpeek serve --addr 0.0.0.0:8080` works anywhere Go runs. It limits visitors by the address of the connection. Behind a proxy, every visitor would share one limit, so either limit at the proxy or set `ClientIP` in `internal/web` to read the header your proxy sets.
+`cropmark serve --addr 0.0.0.0:8080` works anywhere Go runs. It limits visitors by the address of the connection. Behind a proxy, every visitor would share one limit, so either limit at the proxy or set `ClientIP` in `internal/web` to read the header your proxy sets.
