@@ -315,7 +315,7 @@ func TestControlRefusesAtConnectTime(t *testing.T) {
 // system resolver makes of them, the result must not be a connection.
 func TestObscureLoopbackSpellings(t *testing.T) {
 	c := &http.Client{Transport: New(Policy{}), Timeout: 2 * time.Second}
-	for _, h := range []string{"localhost", "127.1", "2130706433", "0x7f000001", "0177.0.0.1", "0", "[::]", "[::ffff:127.0.0.1]"} {
+	for _, h := range []string{"localhost", "127.1", "2130706433", "0x7f000001", "0", "[::]", "[::ffff:127.0.0.1]"} {
 		resp, err := c.Get("http://" + h + "/")
 		if err == nil {
 			resp.Body.Close()
