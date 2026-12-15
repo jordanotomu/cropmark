@@ -84,6 +84,7 @@ func TestGolden(t *testing.T) {
 		{"dir.txt", dir, func(b *bytes.Buffer, rs []*inspect.Result) error { return Text(b, rs, TextOptions{}) }},
 		{"dir-quiet.txt", dir, func(b *bytes.Buffer, rs []*inspect.Result) error { return Text(b, rs, TextOptions{Quiet: true}) }},
 		{"dir.json", dir, func(b *bytes.Buffer, rs []*inspect.Result) error { return JSON(b, rs, "test", false) }},
+		{"dir-fix.txt", dir, func(b *bytes.Buffer, rs []*inspect.Result) error { return Fix(b, rs, TextOptions{}) }},
 		{"url.txt", urls, func(b *bytes.Buffer, rs []*inspect.Result) error { return Text(b, rs, TextOptions{}) }},
 		{"url.json", urls, func(b *bytes.Buffer, rs []*inspect.Result) error { return JSON(b, rs, "test", true) }},
 	}

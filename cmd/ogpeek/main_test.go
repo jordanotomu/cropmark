@@ -87,6 +87,10 @@ func TestRun(t *testing.T) {
 				t.Errorf("quiet output shows passes:\n%s", out)
 			}
 		}},
+		{name: "fix", args: []string{"--fix", site.URL + "/blog/broken/"}, wantCode: 1, stdout: []string{
+			"Your link works, but X gets no picture.", "- <meta name=\"twitter:image\"", "+ <meta name=\"twitter:card\" content=\"summary_large_image\">", "Replace: "}},
+		{name: "fix with nothing to fix", args: []string{"--fix", site.URL + "/"}, wantCode: 0, stdout: []string{"No tags to change."}},
+		{name: "fix and json", args: []string{"--fix", "--json", "example.com"}, wantCode: 2, stderr: []string{"without --json"}},
 		{name: "dir mode", args: []string{"--dir", testsite.Dir()}, wantCode: 1, stdout: []string{"2 targets", "offline as https://ogpeek.example/"}},
 		{name: "json after url", args: []string{site.URL + "/", "--json"}, wantCode: 0, check: func(t *testing.T, out string) {
 			var doc struct {

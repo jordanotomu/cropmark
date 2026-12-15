@@ -49,6 +49,7 @@ Usage:
 Examples:
   ogpeek example.com
   ogpeek --html report.html https://example.com/blog/post
+  ogpeek --fix example.com
   ogpeek --dir ./dist --base https://example.com --strict
 
 Flags:
@@ -58,6 +59,7 @@ type config struct {
 	dir, base, htmlOut     string
 	asJSON, strict, quiet  bool
 	noImages, noColor, ver bool
+	fix                    bool
 	timeout                time.Duration
 	maxRedirects           int
 	targets                []string
@@ -76,6 +78,7 @@ func parseArgs(args []string, stderr io.Writer) (*config, error) {
 	fs.StringVar(&c.base, "base", "", "site origin for --dir, e.g. https://example.com (default: taken from og:url/canonical)")
 	fs.BoolVar(&c.asJSON, "json", false, "write JSON to stdout")
 	fs.StringVar(&c.htmlOut, "html", "", "write a self-contained HTML report with mock previews to `file`")
+	fs.BoolVar(&c.fix, "fix", false, "print one sentence on what is wrong and the tags to change, instead of every check")
 	fs.BoolVar(&c.strict, "strict", false, "exit non-zero on warnings as well as failures")
 	fs.BoolVar(&c.quiet, "quiet", false, "only show warnings and failures")
 	fs.BoolVar(&c.quiet, "q", false, "shorthand for --quiet")
@@ -108,6 +111,8 @@ func parseArgs(args []string, stderr io.Writer) (*config, error) {
 		return nil, errors.New("no URL given")
 	case c.base != "" && c.dir == "":
 		return nil, errors.New("--base only applies to --dir")
+	case c.fix && c.asJSON:
+		return nil, errors.New("--fix prints text; use it without --json")
 	case c.maxRedirects < 1:
 		return nil, errors.New("--max-redirects must be at least 1")
 	}
@@ -169,7 +174,11 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, tty bool)
 		err = report.JSON(stdout, results, v, c.strict)
 	} else {
 		color := tty && !c.noColor && os.Getenv("NO_COLOR") == "" && os.Getenv("TERM") != "dumb"
-		err = report.Text(stdout, results, report.TextOptions{Color: color, Quiet: c.quiet})
+		write := report.Text
+		if c.fix {
+			write = report.Fix
+		}
+		err = write(stdout, results, report.TextOptions{Color: color, Quiet: c.quiet})
 		if err == nil && c.htmlOut != "" {
 			fmt.Fprintf(stdout, "\nHTML report written to %s\n", c.htmlOut)
 		}
