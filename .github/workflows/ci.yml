@@ -48,3 +48,23 @@ jobs:
       - name: broken page fails
         run: |
           if ./ogpeek --dir testdata/site --quiet; then echo "expected a failure"; exit 1; fi
+
+  # The web page in a real browser: every state, keyboard use, and an
+  # accessibility check.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test

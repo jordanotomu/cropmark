@@ -5,3 +5,8 @@
 *.out
 coverage.*
 report.html
+/e2e/node_modules/
+/e2e/test-results/
+/e2e/shots/
+/.vercel/
+/kit.html
