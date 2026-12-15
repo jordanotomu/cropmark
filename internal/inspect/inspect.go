@@ -166,12 +166,15 @@ func iconURL(m *parse.Meta, base *url.URL) string {
 const placeholderBase = "https://site.invalid/"
 
 // Dir inspects every .html file under root without touching the network.
-// Page URLs are built from base (or a placeholder) plus the file's path, so
-// relative references resolve the way they would once deployed. Image URLs
-// on the base origin, or on the origin named by a page's og:url or canonical
-// link, are read from the folder; anything else is reported as not checked.
+// Page URLs are built from the site origin plus the file's path, so relative
+// references resolve the way they would once deployed. The origin is base
+// when given; otherwise it is taken from each page's og:url or canonical
+// link, falling back to a placeholder. Image URLs on that origin (or on the
+// origin of og:url/canonical) are read from the folder; anything else is
+// reported as not checked.
 func Dir(root, base string, o Options) ([]*Result, error) {
-	if base == "" {
+	auto := base == ""
+	if auto {
 		base = placeholderBase
 	}
 	baseURL, err := url.Parse(base)
@@ -211,12 +214,12 @@ func Dir(root, base string, o Options) ([]*Result, error) {
 	sort.Strings(files)
 	var out []*Result
 	for _, f := range files {
-		out = append(out, inspectFile(root, f, baseURL, o))
+		out = append(out, inspectFile(root, f, baseURL, auto, o))
 	}
 	return out, nil
 }
 
-func inspectFile(root, file string, base *url.URL, o Options) *Result {
+func inspectFile(root, file string, base *url.URL, auto bool, o Options) *Result {
 	rel, _ := filepath.Rel(root, file)
 	rel = filepath.ToSlash(rel)
 	pageURL := base.ResolveReference(&url.URL{Path: prettyPath(rel)})
@@ -229,6 +232,17 @@ func inspectFile(root, file string, base *url.URL, o Options) *Result {
 	meta, err := parse.Parse(bytes.NewReader(data), pageURL)
 	if err != nil {
 		return failed(res, nil, fmt.Sprintf("could not parse HTML: %v", err))
+	}
+	if auto {
+		// Re-parse against the page's own origin so relative URLs resolve to
+		// where they will live once deployed.
+		if site := siteOrigin(meta); site != nil {
+			pageURL = site.ResolveReference(&url.URL{Path: "/" + prettyPath(rel)})
+			res.URL = pageURL.String()
+			if meta, err = parse.Parse(bytes.NewReader(data), pageURL); err != nil {
+				return failed(res, nil, fmt.Sprintf("could not parse HTML: %v", err))
+			}
+		}
 	}
 	res.Meta = meta
 
@@ -274,6 +288,17 @@ func inspectFile(root, file string, base *url.URL, o Options) *Result {
 		res.Icon = in.Icon
 	}
 	return finish(res, in)
+}
+
+// siteOrigin returns the origin named by og:url, or else the canonical link.
+func siteOrigin(m *parse.Meta) *url.URL {
+	for _, s := range []string{m.Get("og:url"), m.Canonical()} {
+		u, err := url.Parse(s)
+		if err == nil && u.IsAbs() && (u.Scheme == "http" || u.Scheme == "https") && u.Host != "" {
+			return &url.URL{Scheme: u.Scheme, Host: u.Host, Path: "/"}
+		}
+	}
+	return nil
 }
 
 func maxImageBytes(o Options) int64 {

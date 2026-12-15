@@ -436,7 +436,7 @@ func checkDuplicates(in *Input) []Finding {
 		}
 	}
 	if len(named) > 0 {
-		out = append(out, f("attribute", "og:* attribute", Info, "%s use name= instead of property= (%s); the Open Graph protocol specifies property=, and not every consumer falls back", plural(len(named), "tag", "tags"), strings.Join(uniq(named), ", ")))
+		out = append(out, f("attribute", "og:* attribute", Info, "%s name= instead of property= (%s); the Open Graph protocol specifies property=, and not every consumer falls back", plural(len(named), "tag uses", "tags use"), strings.Join(uniq(named), ", ")))
 	}
 	return out
 }

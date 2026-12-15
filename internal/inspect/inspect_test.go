@@ -160,7 +160,8 @@ func TestDir(t *testing.T) {
 	}
 	broken, home := results[0], results[1]
 
-	if home.URL != "https://site.invalid/" || broken.URL != "https://site.invalid/blog/broken/" {
+	// Without --base, each page's origin comes from its og:url.
+	if home.URL != "https://ogpeek.example/" || broken.URL != "https://ogpeek.example/blog/broken/" {
 		t.Errorf("page URLs: %q, %q", home.URL, broken.URL)
 	}
 	// og:url's origin (https://ogpeek.example) is mapped into the folder.
@@ -211,6 +212,17 @@ func TestDirBaseAndRemote(t *testing.T) {
 	}
 	if l, msg, _ := level(r, "og:image fetch"); l != rules.Info || !strings.Contains(msg, "remote URL") {
 		t.Errorf("remote image: %s %s", l, msg)
+	}
+
+	if err := os.WriteFile(filepath.Join(dir, "b.html"), []byte(`<title>no og:url</title>`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	results, err = Dir(dir, "", Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := results[0].URL + " " + results[1].URL; got != "https://mysite.test/a.html https://site.invalid/b.html" {
+		t.Errorf("auto origins: %s", got)
 	}
 
 	if _, err := Dir(dir, "not a url", Options{}); err == nil {
