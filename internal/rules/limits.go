@@ -83,6 +83,20 @@ var SingleValued = []string{
 	"twitter:card", "twitter:title", "twitter:description", "twitter:site", "twitter:creator",
 }
 
+// Layout is the shape of one kind of card: how many lines of text it keeps
+// and what it does to the picture. All values are HEURISTIC, taken from
+// commonly observed cards, and apps change them without notice.
+type Layout struct {
+	TitleLines int
+	DescLines  int
+	// Aspect is the width:height the picture is cropped to, around its
+	// centre. Zero means the whole picture is shown.
+	Aspect float64
+}
+
+// Every app in the list crops its small thumbnail to about a square.
+const thumbAspect = 1
+
 // Platform describes how one app is commonly observed to build a link
 // preview. Fallback chains list the keys tried in order; "<title>" and
 // "<description>" are the HTML title and meta description.
@@ -92,6 +106,7 @@ var SingleValued = []string{
 type Platform struct {
 	ID    string
 	Name  string // label shown in reports; text only, no brand assets
+	Short string // label where space is tight, and in sentences
 	Title []string
 	Desc  []string
 	Image []string
@@ -104,6 +119,9 @@ type Platform struct {
 	// LargeImage decides between a full-width image and a thumbnail. The
 	// rules here follow commonly observed behaviour.
 	LargeImage func(c Card) bool
+
+	// Large and Small describe the two card layouts. See Layout.
+	Large, Small Layout
 
 	UsesThemeColor bool // accent colour from <meta name="theme-color">
 	UsesIcon       bool // falls back to the site icon when there is no image
@@ -122,67 +140,79 @@ func largeIfCardSaysSo(c Card) bool { return c.TwitterCard == "summary_large_ima
 // Platforms are rendered in this order.
 var Platforms = []Platform{
 	{
-		ID: "imessage", Name: "iMessage-style",
+		ID: "imessage", Name: "iMessage-style", Short: "iMessage",
 		Title: []string{"og:title", "<title>"},
 		Image: []string{"og:image", "twitter:image"},
 		Site:  []string{"og:site_name"},
 		// Messages shows the title and domain under the image, no description.
 		ShowsDescription: false, TitleChars: 80,
+		Large:      Layout{TitleLines: 2},
+		Small:      Layout{TitleLines: 2, Aspect: thumbAspect},
 		LargeImage: largeIfBigEnough, UsesIcon: true,
 		Note: "Title and domain only. Falls back to the site icon when there is no usable image.",
 	},
 	{
-		ID: "x", Name: "X / Twitter",
+		ID: "x", Name: "X / Twitter", Short: "X",
 		Title: []string{"twitter:title", "og:title"},
 		Desc:  []string{"twitter:description", "og:description"},
 		Image: []string{"twitter:image", "og:image"},
 		Site:  []string{"twitter:site", "og:site_name"},
-		// Current X clients mostly show the domain over the image; the title
-		// and description may not be shown at all.
+		// With a large image, X lays the title over the picture on one line
+		// and drops the description.
 		ShowsDescription: true, TitleChars: 70, DescChars: 200,
+		Large:      Layout{TitleLines: 1, Aspect: 2},
+		Small:      Layout{TitleLines: 1, DescLines: 2, Aspect: thumbAspect},
 		LargeImage: largeIfCardSaysSo,
 		Note:       "Large image only with twitter:card=summary_large_image. Falls back to og:* when twitter:* is missing.",
 	},
 	{
-		ID: "linkedin", Name: "LinkedIn",
+		ID: "linkedin", Name: "LinkedIn", Short: "LinkedIn",
 		Title: []string{"og:title", "<title>"},
 		Image: []string{"og:image"},
 		Site:  []string{"og:site_name"},
 		// The feed shows title and domain; the description is rarely visible.
 		ShowsDescription: false, TitleChars: 100,
+		Large:      Layout{TitleLines: 2, Aspect: 1.91},
+		Small:      Layout{TitleLines: 2, Aspect: thumbAspect},
 		LargeImage: largeIfBigEnough,
 		Note:       "Reads og:* tags. LinkedIn caches previews; use its Post Inspector to refresh.",
 	},
 	{
-		ID: "slack", Name: "Slack",
+		ID: "slack", Name: "Slack", Short: "Slack",
 		Title: []string{"og:title", "twitter:title", "<title>"},
 		Desc:  []string{"og:description", "twitter:description", "<description>"},
 		Image: []string{"og:image", "twitter:image"},
 		Site:  []string{"og:site_name"},
 		// Slack clamps long descriptions to a few lines.
 		ShowsDescription: true, TitleChars: 100, DescChars: 300,
+		Large:      Layout{TitleLines: 2, DescLines: 5},
+		Small:      Layout{TitleLines: 2, DescLines: 5, Aspect: thumbAspect},
 		LargeImage: largeIfBigEnough, UsesIcon: true,
 		Note: "Prefers oEmbed when available, then preview meta tags.",
 	},
 	{
-		ID: "discord", Name: "Discord",
+		ID: "discord", Name: "Discord", Short: "Discord",
 		Title: []string{"og:title", "twitter:title", "<title>"},
 		Desc:  []string{"og:description", "twitter:description", "<description>"},
 		Image: []string{"og:image", "twitter:image"},
 		Site:  []string{"og:site_name"},
 		// Embeds show a few lines of description.
 		ShowsDescription: true, TitleChars: 100, DescChars: 350,
+		Large:      Layout{TitleLines: 2, DescLines: 6},
+		Small:      Layout{TitleLines: 2, DescLines: 6, Aspect: thumbAspect},
 		LargeImage: largeIfCardSaysSo, UsesThemeColor: true,
 		Note: "Uses theme-color for the embed accent. Large image with twitter:card=summary_large_image, thumbnail otherwise.",
 	},
 	{
-		ID: "facebook", Name: "Facebook",
+		ID: "facebook", Name: "Facebook", Short: "Facebook",
 		Title: []string{"og:title", "<title>"},
 		Desc:  []string{"og:description", "<description>"},
 		Image: []string{"og:image"},
 		Site:  []string{"og:site_name"},
 		// Facebook usually shows one line of description, if any.
 		ShowsDescription: true, TitleChars: 88, DescChars: 110,
+		Large:      Layout{TitleLines: 2, DescLines: 2, Aspect: 1.91},
+		Small:      Layout{TitleLines: 2, DescLines: 2, Aspect: thumbAspect},
 		LargeImage: largeIfBigEnough,
 		Note:       "Reads og:* tags. Use the Sharing Debugger to refresh a cached preview.",
 	},

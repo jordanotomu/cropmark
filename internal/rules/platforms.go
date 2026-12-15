@@ -1,6 +1,7 @@
 package rules
 
 import (
+	"math"
 	"net/url"
 	"strings"
 
@@ -34,6 +35,37 @@ type Card struct {
 
 	ImageProbe *Probe `json:"-"`
 	IconProbe  *Probe `json:"-"`
+}
+
+// PlatformByID returns the platform with the given ID.
+func PlatformByID(id string) (Platform, bool) {
+	for _, p := range Platforms {
+		if p.ID == id {
+			return p, true
+		}
+	}
+	return Platform{}, false
+}
+
+// SizeRule reports whether the platform picks its large layout by the size of
+// the picture. The others wait for twitter:card to ask for it.
+func (p Platform) SizeRule() bool {
+	return p.LargeImage(Card{ImageWidth: Limits.LargeMinWidth, ImageHeight: Limits.LargeMinHeight})
+}
+
+// CropTo returns the largest centred rectangle of the given width:height that
+// fits in a w by h picture. An aspect of zero keeps the whole picture.
+func CropTo(w, h int, aspect float64) (x, y, cw, ch int) {
+	cw, ch = w, h
+	if aspect <= 0 || w <= 0 || h <= 0 {
+		return 0, 0, cw, ch
+	}
+	if float64(w)/float64(h) > aspect {
+		cw = max(1, int(math.Round(float64(h)*aspect)))
+	} else {
+		ch = max(1, int(math.Round(float64(w)/aspect)))
+	}
+	return (w - cw) / 2, (h - ch) / 2, cw, ch
 }
 
 // Cards resolves a Card for every platform.

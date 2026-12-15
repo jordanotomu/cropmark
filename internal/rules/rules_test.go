@@ -543,3 +543,39 @@ func TestHumanBytes(t *testing.T) {
 		}
 	}
 }
+
+func TestCropTo(t *testing.T) {
+	tests := []struct {
+		w, h         int
+		aspect       float64
+		x, y, cw, ch int
+	}{
+		{575, 1024, 1, 0, 224, 575, 575},
+		{1200, 630, 1, 285, 0, 630, 630},
+		{1200, 630, 2, 0, 15, 1200, 600},
+		{1200, 630, 0, 0, 0, 1200, 630},
+		{1600, 1600, 1.91, 0, 381, 1600, 838},
+		{3000, 400, 1.91, 1118, 0, 764, 400},
+		{1, 5000, 1, 0, 2499, 1, 1},
+		{5000, 1, 0.001, 2499, 0, 1, 1},
+		{0, 0, 1.91, 0, 0, 0, 0},
+	}
+	for _, tt := range tests {
+		x, y, cw, ch := CropTo(tt.w, tt.h, tt.aspect)
+		if x != tt.x || y != tt.y || cw != tt.cw || ch != tt.ch {
+			t.Errorf("CropTo(%d, %d, %.2f) = %d,%d %dx%d, want %d,%d %dx%d", tt.w, tt.h, tt.aspect, x, y, cw, ch, tt.x, tt.y, tt.cw, tt.ch)
+		}
+	}
+}
+
+func TestSizeRule(t *testing.T) {
+	want := map[string]bool{"imessage": true, "linkedin": true, "slack": true, "facebook": true, "x": false, "discord": false}
+	for _, p := range Platforms {
+		if got := p.SizeRule(); got != want[p.ID] {
+			t.Errorf("%s: SizeRule = %v, want %v", p.ID, got, want[p.ID])
+		}
+		if p.Short == "" || p.Large.TitleLines == 0 || p.Small.TitleLines == 0 {
+			t.Errorf("%s: incomplete layout", p.ID)
+		}
+	}
+}

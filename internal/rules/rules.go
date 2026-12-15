@@ -61,6 +61,7 @@ type Probe struct {
 	Resp    *fetch.Response `json:"response,omitempty"`
 	Err     string          `json:"error,omitempty"`
 	Skipped string          `json:"skipped,omitempty"` // why it was not fetched
+	Cause   error           `json:"-"`                 // the error behind Err, for errors.Is
 }
 
 // OK reports whether the probe produced a measured image.
