@@ -263,7 +263,9 @@ func inspectFile(root, file string, base *url.URL, auto bool, o Options) *Result
 		case o.NoImages:
 			p.Skipped = "--no-images"
 		default:
-			p.Local = filepath.Join(root, filepath.FromSlash(path.Clean("/"+u.Path)))
+			// Slash-separated so reports read the same on every OS; os.Open
+			// accepts forward slashes on Windows too.
+			p.Local = filepath.ToSlash(filepath.Join(root, filepath.FromSlash(path.Clean("/"+u.Path))))
 			r, err := fetch.File(p.Local, maxImageBytes(o), o.KeepImages)
 			p.Resp = r
 			if err != nil {
