@@ -313,7 +313,7 @@ func imageFindings(img parse.Image, p *Probe, card string) []Finding {
 		out = append(out, f("image.dimensions", label+" dimensions", Fail, "%s; below the %d×%d minimum commonly cited for Facebook", dims, Limits.ImageMinWidth, Limits.ImageMinHeight))
 	case w > Limits.ImageMaxDimension || h > Limits.ImageMaxDimension:
 		out = append(out, f("image.dimensions", label+" dimensions", Warn, "%s; X has listed %d×%d as its maximum", dims, Limits.ImageMaxDimension, Limits.ImageMaxDimension))
-	case (w < Limits.LargeMinWidth || h < Limits.LargeMinHeight) && card != "summary":
+	case w < Limits.LargeMinWidth || h < Limits.LargeMinHeight:
 		out = append(out, f("image.dimensions", label+" dimensions", Warn, "%s; under %d×%d many platforms show a small thumbnail (%d×%d recommended)", dims, Limits.LargeMinWidth, Limits.LargeMinHeight, Limits.RecommendedWidth, Limits.RecommendedHeight))
 	default:
 		out = append(out, f("image.dimensions", label+" dimensions", Pass, "%s", dims))
@@ -323,16 +323,22 @@ func imageFindings(img parse.Image, p *Probe, card string) []Finding {
 	}
 
 	ratio := float64(w) / float64(h)
+	// Large-card crop: only meaningful when the image is big enough to be
+	// shown large; smaller images are already reported as thumbnails.
+	if w >= Limits.LargeMinWidth && h >= Limits.LargeMinHeight {
+		if math.Abs(ratio-Limits.LargeAspect) > Limits.AspectTolerance {
+			out = append(out, f("image.aspect", label+" aspect", Warn, "%.2f:1; large cards are about %.2f:1, so this will be cropped", ratio, Limits.LargeAspect))
+		} else {
+			out = append(out, f("image.aspect", label+" aspect", Pass, "%.2f:1", ratio))
+		}
+	}
+	// X's summary card is square whatever the image is.
 	if card == "summary" {
 		if math.Abs(ratio-1) > Limits.SummaryAspectTolerance {
-			out = append(out, f("image.aspect", label+" aspect", Info, "%.2f:1; the summary card crops to a square", ratio))
+			out = append(out, f("image.aspect.summary", label+" on summary card", Info, "%.2f:1; X's summary card crops it to a square", ratio))
 		} else {
-			out = append(out, f("image.aspect", label+" aspect", Pass, "%.2f:1 (square card)", ratio))
+			out = append(out, f("image.aspect.summary", label+" on summary card", Pass, "%.2f:1, square", ratio))
 		}
-	} else if math.Abs(ratio-Limits.LargeAspect) > Limits.AspectTolerance {
-		out = append(out, f("image.aspect", label+" aspect", Warn, "%.2f:1; large cards are about %.2f:1, so this will be cropped or letterboxed", ratio, Limits.LargeAspect))
-	} else {
-		out = append(out, f("image.aspect", label+" aspect", Pass, "%.2f:1", ratio))
 	}
 	return out
 }

@@ -61,7 +61,6 @@ ogpeek  http://127.0.0.1:PORT/blog/broken/
     PASS  og:image size          2 KiB
     PASS  og:image format        png
     WARN  og:image dimensions    300×300; under 600×315 many platforms show a small thumbnail (1200×630 recommended)
-    WARN  og:image aspect        1.00:1; large cards are about 1.91:1, so this will be cropped or letterboxed
     FAIL  twitter:image fetch    HTTP 404
     WARN  canonical vs og:url    canonical http://127.0.0.1:PORT/blog/broken but og:url http://127.0.0.1:PORT/blog/broken/; shares and search may count as different pages
     WARN  og:title               2 conflicting values ("Ten reasons your link previews look broken, and what to do …" vs "Why previews break"); platforms disagree on which wins
@@ -71,6 +70,6 @@ ogpeek  http://127.0.0.1:PORT/blog/broken/
     INFO  theme-color            missing; Discord uses it for the embed accent colour
     WARN  icon                   http://127.0.0.1:PORT/favicon.ico: HTTP 404; iMessage and Slack show the site icon
 
-  11 passed · 9 warnings · 2 failed · 5 notes
+  11 passed · 8 warnings · 2 failed · 5 notes
 
-2 targets  29 passed · 9 warnings · 2 failed · 7 notes
+2 targets  29 passed · 8 warnings · 2 failed · 7 notes

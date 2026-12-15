@@ -224,7 +224,7 @@ func TestChecks(t *testing.T) {
 			name:   "thumbnail size",
 			html:   good,
 			probes: map[string]*Probe{ogPNG: img(imgsize.PNG, 500, 262, 2000)},
-			want:   []want{{"og:image dimensions", Warn, "small thumbnail"}, {"og:image aspect", Pass, "1.91:1"}},
+			want:   []want{{"og:image dimensions", Warn, "small thumbnail"}, {"og:image aspect", -1, ""}},
 		},
 		{
 			name:   "too big",
@@ -248,12 +248,18 @@ func TestChecks(t *testing.T) {
 			name:   "square image on summary card",
 			html:   replace(good, "summary_large_image", "summary"),
 			probes: map[string]*Probe{ogPNG: img(imgsize.PNG, 400, 400, 2000)},
-			want:   []want{{"og:image aspect", Pass, "square"}, {"og:image dimensions", Pass, "400×400"}},
+			want:   []want{{"og:image on summary card", Pass, "square"}, {"og:image dimensions", Warn, "400×400"}, {"og:image aspect", -1, ""}},
 		},
 		{
 			name: "wide image on summary card",
 			html: replace(good, "summary_large_image", "summary"),
-			want: []want{{"og:image aspect", Info, "square"}},
+			want: []want{{"og:image on summary card", Info, "square"}, {"og:image aspect", Pass, "1.90:1"}},
+		},
+		{
+			name:   "portrait image too narrow for a large card",
+			html:   replace(good, "summary_large_image", "summary"),
+			probes: map[string]*Probe{ogPNG: img(imgsize.JPEG, 575, 1024, 2000)},
+			want:   []want{{"og:image dimensions", Warn, "small thumbnail"}, {"og:image aspect", -1, ""}, {"og:image on summary card", Info, "0.56:1"}},
 		},
 		{
 			name:   "6 MiB",

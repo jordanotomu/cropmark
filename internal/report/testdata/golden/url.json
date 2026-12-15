@@ -6,7 +6,7 @@
   "summary": {
     "pass": 29,
     "info": 7,
-    "warn": 9,
+    "warn": 8,
     "fail": 2
   },
   "results": [
@@ -627,12 +627,6 @@
           "message": "300×300; under 600×315 many platforms show a small thumbnail (1200×630 recommended)"
         },
         {
-          "id": "image.aspect",
-          "label": "og:image aspect",
-          "level": "warn",
-          "message": "1.00:1; large cards are about 1.91:1, so this will be cropped or letterboxed"
-        },
-        {
           "id": "image.reachable",
           "label": "twitter:image fetch",
           "level": "fail",
@@ -684,7 +678,7 @@
       "summary": {
         "pass": 11,
         "info": 5,
-        "warn": 9,
+        "warn": 8,
         "fail": 2
       },
       "cards": [

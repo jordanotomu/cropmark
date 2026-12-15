@@ -25,7 +25,6 @@ ogpeek  ../../testdata/site/blog/broken/index.html
     PASS  og:image size          2 KiB
     PASS  og:image format        png
     WARN  og:image dimensions    300×300; under 600×315 many platforms show a small thumbnail (1200×630 recommended)
-    WARN  og:image aspect        1.00:1; large cards are about 1.91:1, so this will be cropped or letterboxed
     FAIL  twitter:image fetch    /missing.jpg not found in ../../testdata/site
     WARN  canonical vs og:url    canonical https://ogpeek.example/blog/broken but og:url https://ogpeek.example/blog/broken/; shares and search may count as different pages
     WARN  og:title               2 conflicting values ("Ten reasons your link previews look broken, and what to do …" vs "Why previews break"); platforms disagree on which wins
@@ -35,7 +34,7 @@ ogpeek  ../../testdata/site/blog/broken/index.html
     INFO  theme-color            missing; Discord uses it for the embed accent colour
     WARN  icon                   https://ogpeek.example/favicon.ico: /favicon.ico not found in ../../testdata/site; iMessage and Slack show the site icon
 
-  10 passed · 9 warnings · 2 failed · 4 notes
+  10 passed · 8 warnings · 2 failed · 4 notes
 
 ogpeek  ../../testdata/site/index.html
         offline as https://ogpeek.example/
@@ -69,4 +68,4 @@ ogpeek  ../../testdata/site/index.html
 
   18 passed · 0 warnings · 0 failed · 0 notes
 
-2 targets  28 passed · 9 warnings · 2 failed · 4 notes
+2 targets  28 passed · 8 warnings · 2 failed · 4 notes

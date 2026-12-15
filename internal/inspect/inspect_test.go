@@ -76,7 +76,6 @@ func TestURL(t *testing.T) {
 				"twitter:card":        rules.Fail,
 				"og:image URL":        rules.Warn,
 				"og:image dimensions": rules.Warn,
-				"og:image aspect":     rules.Warn,
 				"twitter:image fetch": rules.Fail,
 				"canonical vs og:url": rules.Warn,
 				"tag placement":       rules.Warn,
