@@ -1,0 +1,76 @@
+ogpeek  http://127.0.0.1:PORT/old
+        → http://127.0.0.1:PORT/  200 text/html · 1 redirect
+
+  Preview
+    title        See how your link will look before you share it
+    description  ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in …
+    image        http://127.0.0.1:PORT/og.png  1200×630 png 15 KiB
+    site         ogpeek demo · 127.0.0.1
+    card         summary_large_image
+
+  Checks
+    PASS  HTTP status            200
+    INFO  redirects              1 hop: http://127.0.0.1:PORT/old (301) → http://127.0.0.1:PORT/
+    PASS  og:title               "See how your link will look before you share it"
+    PASS  og:title length        47 characters
+    PASS  og:description         "ogpeek checks Open Graph and Twitter/X card tags, measures …"
+    PASS  og:description length  108 characters
+    PASS  og:type                "website"
+    PASS  og:url                 http://127.0.0.1:PORT/
+    PASS  og:site_name           "ogpeek demo"
+    PASS  twitter:card           summary_large_image
+    PASS  og:image               http://127.0.0.1:PORT/og.png
+    INFO  og:image URL           http on a local server; make sure production uses https
+    PASS  og:image fetch         HTTP 200
+    PASS  og:image size          15 KiB
+    PASS  og:image format        png
+    PASS  og:image dimensions    1200×630
+    PASS  og:image aspect        1.90:1
+    PASS  canonical vs og:url    match
+    PASS  theme-color            #000080
+    PASS  icon                   http://127.0.0.1:PORT/apple-touch-icon.png (png, 180×180)
+
+  18 passed · 0 warnings · 0 failed · 2 notes
+
+ogpeek  http://127.0.0.1:PORT/blog/broken/
+        → http://127.0.0.1:PORT/blog/broken/  200 text/html
+
+  Preview
+    title        Ten reasons your link previews look broken, and what to do about every single one of them
+    description  Placed in the body by a plugin, where some scrapers never look.
+    image        http://127.0.0.1:PORT/blog/broken/square.png  300×300 png 2 KiB
+    site         127.0.0.1
+    card         large
+
+  Checks
+    PASS  HTTP status            200
+    PASS  redirects              none
+    PASS  og:title               "Ten reasons your link previews look broken, and what to do …"
+    WARN  og:title length        89 characters; likely truncated after about 70
+    PASS  og:description         "Placed in the body by a plugin, where some scrapers never l…"
+    PASS  og:description length  63 characters
+    PASS  og:type                "article"
+    PASS  og:url                 http://127.0.0.1:PORT/blog/broken/
+    INFO  og:site_name           missing; some cards show the domain instead
+    FAIL  twitter:card           "large" is not a card type X recognises (summary, summary_large_image, app, player)
+    PASS  og:image               http://127.0.0.1:PORT/blog/broken/square.png
+    INFO  og:image:alt           missing; screen readers have nothing to announce for the preview image
+    WARN  og:image URL           relative "square.png" (resolves to http://127.0.0.1:PORT/blog/broken/square.png); not every scraper resolves relative image URLs
+    INFO  twitter:image URL      http on a local server; make sure production uses https
+    PASS  og:image fetch         HTTP 200
+    PASS  og:image size          2 KiB
+    PASS  og:image format        png
+    WARN  og:image dimensions    300×300; under 600×315 many platforms show a small thumbnail (1200×630 recommended)
+    WARN  og:image aspect        1.00:1; large cards are about 1.91:1, so this will be cropped or letterboxed
+    FAIL  twitter:image fetch    HTTP 404
+    WARN  canonical vs og:url    canonical http://127.0.0.1:PORT/blog/broken but og:url http://127.0.0.1:PORT/blog/broken/; shares and search may count as different pages
+    WARN  og:title               2 conflicting values ("Ten reasons your link previews look broken, and what to do …" vs "Why previews break"); platforms disagree on which wins
+    WARN  <title>                2 <title> elements; only the first counts
+    INFO  og:* attribute         1 tag uses name= instead of property= (og:type); the Open Graph protocol specifies property=, and not every consumer falls back
+    WARN  tag placement          1 tag is inside <body> (og:description); some scrapers only read <head>
+    INFO  theme-color            missing; Discord uses it for the embed accent colour
+    WARN  icon                   http://127.0.0.1:PORT/favicon.ico: HTTP 404; iMessage and Slack show the site icon
+
+  11 passed · 9 warnings · 2 failed · 5 notes
+
+2 targets  29 passed · 9 warnings · 2 failed · 7 notes

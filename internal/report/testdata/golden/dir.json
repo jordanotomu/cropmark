@@ -1,0 +1,760 @@
+{
+  "tool": "ogpeek",
+  "version": "test",
+  "ok": false,
+  "strict": false,
+  "summary": {
+    "pass": 28,
+    "info": 4,
+    "warn": 9,
+    "fail": 2
+  },
+  "results": [
+    {
+      "target": "../../testdata/site/blog/broken/index.html",
+      "url": "https://ogpeek.example/blog/broken/",
+      "file": "../../testdata/site/blog/broken/index.html",
+      "offline": true,
+      "meta": {
+        "base_url": "https://ogpeek.example/blog/broken/",
+        "titles": [
+          "Ten reasons your link previews look broken",
+          "Duplicate title"
+        ],
+        "canonicals": [
+          {
+            "rel": "canonical",
+            "href": "https://ogpeek.example/blog/broken",
+            "url": "https://ogpeek.example/blog/broken"
+          }
+        ],
+        "tags": [
+          {
+            "key": "og:title",
+            "value": "Ten reasons your link previews look broken, and what to do about every single one of them",
+            "attr": "property"
+          },
+          {
+            "key": "og:title",
+            "value": "Why previews break",
+            "attr": "property"
+          },
+          {
+            "key": "og:type",
+            "value": "article",
+            "attr": "name"
+          },
+          {
+            "key": "og:url",
+            "value": "https://ogpeek.example/blog/broken/",
+            "attr": "property"
+          },
+          {
+            "key": "og:image",
+            "value": "square.png",
+            "attr": "property"
+          },
+          {
+            "key": "twitter:card",
+            "value": "large",
+            "attr": "name"
+          },
+          {
+            "key": "twitter:image",
+            "value": "https://ogpeek.example/missing.jpg",
+            "attr": "name"
+          },
+          {
+            "key": "og:description",
+            "value": "Placed in the body by a plugin, where some scrapers never look.",
+            "attr": "property",
+            "in_body": true
+          }
+        ],
+        "og_images": [
+          {
+            "source": "og:image",
+            "raw": "square.png",
+            "url": "https://ogpeek.example/blog/broken/square.png"
+          }
+        ],
+        "twitter_images": [
+          {
+            "source": "twitter:image",
+            "raw": "https://ogpeek.example/missing.jpg",
+            "url": "https://ogpeek.example/missing.jpg"
+          }
+        ]
+      },
+      "images": [
+        {
+          "source": "og:image",
+          "url": "https://ogpeek.example/blog/broken/square.png",
+          "local": "../../testdata/site/blog/broken/square.png",
+          "response": {
+            "url": "../../testdata/site/blog/broken/square.png",
+            "final_url": "../../testdata/site/blog/broken/square.png",
+            "status": 200,
+            "content_type": "image/png",
+            "size": 1826,
+            "size_from_header": true,
+            "image": {
+              "format": "png",
+              "width": 300,
+              "height": 300
+            }
+          }
+        },
+        {
+          "source": "twitter:image",
+          "url": "https://ogpeek.example/missing.jpg",
+          "local": "../../testdata/site/missing.jpg",
+          "response": {
+            "url": "../../testdata/site/missing.jpg",
+            "final_url": "../../testdata/site/missing.jpg",
+            "status": 0,
+            "size": 0
+          },
+          "error": "/missing.jpg not found in ../../testdata/site"
+        }
+      ],
+      "icon": {
+        "source": "icon",
+        "url": "https://ogpeek.example/favicon.ico",
+        "local": "../../testdata/site/favicon.ico",
+        "response": {
+          "url": "../../testdata/site/favicon.ico",
+          "final_url": "../../testdata/site/favicon.ico",
+          "status": 0,
+          "size": 0
+        },
+        "error": "/favicon.ico not found in ../../testdata/site"
+      },
+      "findings": [
+        {
+          "id": "og:title",
+          "label": "og:title",
+          "level": "pass",
+          "message": "\"Ten reasons your link previews look broken, and what to do …\""
+        },
+        {
+          "id": "title.length",
+          "label": "og:title length",
+          "level": "warn",
+          "message": "89 characters; likely truncated after about 70"
+        },
+        {
+          "id": "og:description",
+          "label": "og:description",
+          "level": "pass",
+          "message": "\"Placed in the body by a plugin, where some scrapers never l…\""
+        },
+        {
+          "id": "description.length",
+          "label": "og:description length",
+          "level": "pass",
+          "message": "63 characters"
+        },
+        {
+          "id": "og:type",
+          "label": "og:type",
+          "level": "pass",
+          "message": "\"article\""
+        },
+        {
+          "id": "og:url",
+          "label": "og:url",
+          "level": "pass",
+          "message": "https://ogpeek.example/blog/broken/"
+        },
+        {
+          "id": "og:site_name",
+          "label": "og:site_name",
+          "level": "info",
+          "message": "missing; some cards show the domain instead"
+        },
+        {
+          "id": "twitter:card",
+          "label": "twitter:card",
+          "level": "fail",
+          "message": "\"large\" is not a card type X recognises (summary, summary_large_image, app, player)"
+        },
+        {
+          "id": "og:image",
+          "label": "og:image",
+          "level": "pass",
+          "message": "https://ogpeek.example/blog/broken/square.png"
+        },
+        {
+          "id": "og:image:alt",
+          "label": "og:image:alt",
+          "level": "info",
+          "message": "missing; screen readers have nothing to announce for the preview image"
+        },
+        {
+          "id": "image.url",
+          "label": "og:image URL",
+          "level": "warn",
+          "message": "relative \"square.png\" (resolves to https://ogpeek.example/blog/broken/square.png); not every scraper resolves relative image URLs"
+        },
+        {
+          "id": "image.url",
+          "label": "twitter:image URL",
+          "level": "pass",
+          "message": "absolute https"
+        },
+        {
+          "id": "image.reachable",
+          "label": "og:image fetch",
+          "level": "pass",
+          "message": "HTTP 200"
+        },
+        {
+          "id": "image.size",
+          "label": "og:image size",
+          "level": "pass",
+          "message": "2 KiB"
+        },
+        {
+          "id": "image.format",
+          "label": "og:image format",
+          "level": "pass",
+          "message": "png"
+        },
+        {
+          "id": "image.dimensions",
+          "label": "og:image dimensions",
+          "level": "warn",
+          "message": "300×300; under 600×315 many platforms show a small thumbnail (1200×630 recommended)"
+        },
+        {
+          "id": "image.aspect",
+          "label": "og:image aspect",
+          "level": "warn",
+          "message": "1.00:1; large cards are about 1.91:1, so this will be cropped or letterboxed"
+        },
+        {
+          "id": "image.reachable",
+          "label": "twitter:image fetch",
+          "level": "fail",
+          "message": "/missing.jpg not found in ../../testdata/site"
+        },
+        {
+          "id": "canonical",
+          "label": "canonical vs og:url",
+          "level": "warn",
+          "message": "canonical https://ogpeek.example/blog/broken but og:url https://ogpeek.example/blog/broken/; shares and search may count as different pages"
+        },
+        {
+          "id": "duplicate",
+          "label": "og:title",
+          "level": "warn",
+          "message": "2 conflicting values (\"Ten reasons your link previews look broken, and what to do …\" vs \"Why previews break\"); platforms disagree on which wins"
+        },
+        {
+          "id": "duplicate",
+          "label": "<title>",
+          "level": "warn",
+          "message": "2 <title> elements; only the first counts"
+        },
+        {
+          "id": "attribute",
+          "label": "og:* attribute",
+          "level": "info",
+          "message": "1 tag uses name= instead of property= (og:type); the Open Graph protocol specifies property=, and not every consumer falls back"
+        },
+        {
+          "id": "placement",
+          "label": "tag placement",
+          "level": "warn",
+          "message": "1 tag is inside <body> (og:description); some scrapers only read <head>"
+        },
+        {
+          "id": "theme-color",
+          "label": "theme-color",
+          "level": "info",
+          "message": "missing; Discord uses it for the embed accent colour"
+        },
+        {
+          "id": "icon",
+          "label": "icon",
+          "level": "warn",
+          "message": "https://ogpeek.example/favicon.ico: /favicon.ico not found in ../../testdata/site; iMessage and Slack show the site icon"
+        }
+      ],
+      "summary": {
+        "pass": 10,
+        "info": 4,
+        "warn": 9,
+        "fail": 2
+      },
+      "cards": [
+        {
+          "platform": "imessage",
+          "name": "iMessage-style",
+          "title": "Ten reasons your link previews look broken, and what to do about every single…",
+          "title_from": "og:title",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "image_from": "og:image",
+          "image_width": 300,
+          "image_height": 300,
+          "image": true,
+          "large": false,
+          "twitter_card": "large",
+          "icon_url": "https://ogpeek.example/favicon.ico",
+          "truncated": true,
+          "note": "Title and domain only. Falls back to the site icon when there is no usable image."
+        },
+        {
+          "platform": "x",
+          "name": "X / Twitter",
+          "title": "Ten reasons your link previews look broken, and what to do about…",
+          "title_from": "og:title",
+          "description": "Placed in the body by a plugin, where some scrapers never look.",
+          "description_from": "og:description",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/missing.jpg",
+          "image_from": "twitter:image",
+          "image": false,
+          "large": false,
+          "twitter_card": "large",
+          "truncated": true,
+          "note": "Large image only with twitter:card=summary_large_image. Falls back to og:* when twitter:* is missing."
+        },
+        {
+          "platform": "linkedin",
+          "name": "LinkedIn",
+          "title": "Ten reasons your link previews look broken, and what to do about every single one of them",
+          "title_from": "og:title",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "image_from": "og:image",
+          "image_width": 300,
+          "image_height": 300,
+          "image": true,
+          "large": false,
+          "twitter_card": "large",
+          "note": "Reads og:* tags. LinkedIn caches previews; use its Post Inspector to refresh."
+        },
+        {
+          "platform": "slack",
+          "name": "Slack",
+          "title": "Ten reasons your link previews look broken, and what to do about every single one of them",
+          "title_from": "og:title",
+          "description": "Placed in the body by a plugin, where some scrapers never look.",
+          "description_from": "og:description",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "image_from": "og:image",
+          "image_width": 300,
+          "image_height": 300,
+          "image": true,
+          "large": false,
+          "twitter_card": "large",
+          "icon_url": "https://ogpeek.example/favicon.ico",
+          "note": "Prefers oEmbed when available, then preview meta tags."
+        },
+        {
+          "platform": "discord",
+          "name": "Discord",
+          "title": "Ten reasons your link previews look broken, and what to do about every single one of them",
+          "title_from": "og:title",
+          "description": "Placed in the body by a plugin, where some scrapers never look.",
+          "description_from": "og:description",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "image_from": "og:image",
+          "image_width": 300,
+          "image_height": 300,
+          "image": true,
+          "large": false,
+          "twitter_card": "large",
+          "note": "Uses theme-color for the embed accent. Large image with twitter:card=summary_large_image, thumbnail otherwise."
+        },
+        {
+          "platform": "facebook",
+          "name": "Facebook",
+          "title": "Ten reasons your link previews look broken, and what to do about every single one of…",
+          "title_from": "og:title",
+          "description": "Placed in the body by a plugin, where some scrapers never look.",
+          "description_from": "og:description",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/blog/broken/square.png",
+          "image_from": "og:image",
+          "image_width": 300,
+          "image_height": 300,
+          "image": true,
+          "large": false,
+          "twitter_card": "large",
+          "truncated": true,
+          "note": "Reads og:* tags. Use the Sharing Debugger to refresh a cached preview."
+        }
+      ]
+    },
+    {
+      "target": "../../testdata/site/index.html",
+      "url": "https://ogpeek.example/",
+      "file": "../../testdata/site/index.html",
+      "offline": true,
+      "meta": {
+        "base_url": "https://ogpeek.example/",
+        "lang": "en",
+        "titles": [
+          "ogpeek demo: a page with a healthy preview"
+        ],
+        "descriptions": [
+          "A fixture page with every link-preview tag in place."
+        ],
+        "theme_colors": [
+          "#000080"
+        ],
+        "canonicals": [
+          {
+            "rel": "canonical",
+            "href": "https://ogpeek.example/",
+            "url": "https://ogpeek.example/"
+          }
+        ],
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/apple-touch-icon.png",
+            "url": "https://ogpeek.example/apple-touch-icon.png",
+            "type": "image/png"
+          },
+          {
+            "rel": "apple-touch-icon",
+            "href": "/apple-touch-icon.png",
+            "url": "https://ogpeek.example/apple-touch-icon.png"
+          }
+        ],
+        "tags": [
+          {
+            "key": "og:type",
+            "value": "website",
+            "attr": "property"
+          },
+          {
+            "key": "og:site_name",
+            "value": "ogpeek demo",
+            "attr": "property"
+          },
+          {
+            "key": "og:title",
+            "value": "See how your link will look before you share it",
+            "attr": "property"
+          },
+          {
+            "key": "og:description",
+            "value": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+            "attr": "property"
+          },
+          {
+            "key": "og:url",
+            "value": "https://ogpeek.example/",
+            "attr": "property"
+          },
+          {
+            "key": "og:image",
+            "value": "https://ogpeek.example/og.png",
+            "attr": "property"
+          },
+          {
+            "key": "og:image:width",
+            "value": "1200",
+            "attr": "property"
+          },
+          {
+            "key": "og:image:height",
+            "value": "630",
+            "attr": "property"
+          },
+          {
+            "key": "og:image:alt",
+            "value": "The word ogpeek in a gray window on a teal background",
+            "attr": "property"
+          },
+          {
+            "key": "twitter:card",
+            "value": "summary_large_image",
+            "attr": "name"
+          }
+        ],
+        "og_images": [
+          {
+            "source": "og:image",
+            "raw": "https://ogpeek.example/og.png",
+            "url": "https://ogpeek.example/og.png",
+            "alt": "The word ogpeek in a gray window on a teal background",
+            "width": 1200,
+            "height": 630
+          }
+        ]
+      },
+      "images": [
+        {
+          "source": "og:image",
+          "url": "https://ogpeek.example/og.png",
+          "local": "../../testdata/site/og.png",
+          "response": {
+            "url": "../../testdata/site/og.png",
+            "final_url": "../../testdata/site/og.png",
+            "status": 200,
+            "content_type": "image/png",
+            "size": 15825,
+            "size_from_header": true,
+            "image": {
+              "format": "png",
+              "width": 1200,
+              "height": 630
+            }
+          }
+        }
+      ],
+      "icon": {
+        "source": "icon",
+        "url": "https://ogpeek.example/apple-touch-icon.png",
+        "local": "../../testdata/site/apple-touch-icon.png",
+        "response": {
+          "url": "../../testdata/site/apple-touch-icon.png",
+          "final_url": "../../testdata/site/apple-touch-icon.png",
+          "status": 200,
+          "content_type": "image/png",
+          "size": 684,
+          "size_from_header": true,
+          "image": {
+            "format": "png",
+            "width": 180,
+            "height": 180
+          }
+        }
+      },
+      "findings": [
+        {
+          "id": "og:title",
+          "label": "og:title",
+          "level": "pass",
+          "message": "\"See how your link will look before you share it\""
+        },
+        {
+          "id": "title.length",
+          "label": "og:title length",
+          "level": "pass",
+          "message": "47 characters"
+        },
+        {
+          "id": "og:description",
+          "label": "og:description",
+          "level": "pass",
+          "message": "\"ogpeek checks Open Graph and Twitter/X card tags, measures …\""
+        },
+        {
+          "id": "description.length",
+          "label": "og:description length",
+          "level": "pass",
+          "message": "108 characters"
+        },
+        {
+          "id": "og:type",
+          "label": "og:type",
+          "level": "pass",
+          "message": "\"website\""
+        },
+        {
+          "id": "og:url",
+          "label": "og:url",
+          "level": "pass",
+          "message": "https://ogpeek.example/"
+        },
+        {
+          "id": "og:site_name",
+          "label": "og:site_name",
+          "level": "pass",
+          "message": "\"ogpeek demo\""
+        },
+        {
+          "id": "twitter:card",
+          "label": "twitter:card",
+          "level": "pass",
+          "message": "summary_large_image"
+        },
+        {
+          "id": "og:image",
+          "label": "og:image",
+          "level": "pass",
+          "message": "https://ogpeek.example/og.png"
+        },
+        {
+          "id": "image.url",
+          "label": "og:image URL",
+          "level": "pass",
+          "message": "absolute https"
+        },
+        {
+          "id": "image.reachable",
+          "label": "og:image fetch",
+          "level": "pass",
+          "message": "HTTP 200"
+        },
+        {
+          "id": "image.size",
+          "label": "og:image size",
+          "level": "pass",
+          "message": "15 KiB"
+        },
+        {
+          "id": "image.format",
+          "label": "og:image format",
+          "level": "pass",
+          "message": "png"
+        },
+        {
+          "id": "image.dimensions",
+          "label": "og:image dimensions",
+          "level": "pass",
+          "message": "1200×630"
+        },
+        {
+          "id": "image.aspect",
+          "label": "og:image aspect",
+          "level": "pass",
+          "message": "1.90:1"
+        },
+        {
+          "id": "canonical",
+          "label": "canonical vs og:url",
+          "level": "pass",
+          "message": "match"
+        },
+        {
+          "id": "theme-color",
+          "label": "theme-color",
+          "level": "pass",
+          "message": "#000080"
+        },
+        {
+          "id": "icon",
+          "label": "icon",
+          "level": "pass",
+          "message": "https://ogpeek.example/apple-touch-icon.png (png, 180×180)"
+        }
+      ],
+      "summary": {
+        "pass": 18,
+        "info": 0,
+        "warn": 0,
+        "fail": 0
+      },
+      "cards": [
+        {
+          "platform": "imessage",
+          "name": "iMessage-style",
+          "title": "See how your link will look before you share it",
+          "title_from": "og:title",
+          "site_name": "ogpeek demo",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/og.png",
+          "image_from": "og:image",
+          "image_width": 1200,
+          "image_height": 630,
+          "image": true,
+          "large": true,
+          "twitter_card": "summary_large_image",
+          "icon_url": "https://ogpeek.example/apple-touch-icon.png",
+          "note": "Title and domain only. Falls back to the site icon when there is no usable image."
+        },
+        {
+          "platform": "x",
+          "name": "X / Twitter",
+          "title": "See how your link will look before you share it",
+          "title_from": "og:title",
+          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description_from": "og:description",
+          "site_name": "ogpeek demo",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/og.png",
+          "image_from": "og:image",
+          "image_width": 1200,
+          "image_height": 630,
+          "image": true,
+          "large": true,
+          "twitter_card": "summary_large_image",
+          "note": "Large image only with twitter:card=summary_large_image. Falls back to og:* when twitter:* is missing."
+        },
+        {
+          "platform": "linkedin",
+          "name": "LinkedIn",
+          "title": "See how your link will look before you share it",
+          "title_from": "og:title",
+          "site_name": "ogpeek demo",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/og.png",
+          "image_from": "og:image",
+          "image_width": 1200,
+          "image_height": 630,
+          "image": true,
+          "large": true,
+          "twitter_card": "summary_large_image",
+          "note": "Reads og:* tags. LinkedIn caches previews; use its Post Inspector to refresh."
+        },
+        {
+          "platform": "slack",
+          "name": "Slack",
+          "title": "See how your link will look before you share it",
+          "title_from": "og:title",
+          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description_from": "og:description",
+          "site_name": "ogpeek demo",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/og.png",
+          "image_from": "og:image",
+          "image_width": 1200,
+          "image_height": 630,
+          "image": true,
+          "large": true,
+          "twitter_card": "summary_large_image",
+          "icon_url": "https://ogpeek.example/apple-touch-icon.png",
+          "note": "Prefers oEmbed when available, then preview meta tags."
+        },
+        {
+          "platform": "discord",
+          "name": "Discord",
+          "title": "See how your link will look before you share it",
+          "title_from": "og:title",
+          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description_from": "og:description",
+          "site_name": "ogpeek demo",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/og.png",
+          "image_from": "og:image",
+          "image_width": 1200,
+          "image_height": 630,
+          "image": true,
+          "large": true,
+          "twitter_card": "summary_large_image",
+          "theme_color": "#000080",
+          "note": "Uses theme-color for the embed accent. Large image with twitter:card=summary_large_image, thumbnail otherwise."
+        },
+        {
+          "platform": "facebook",
+          "name": "Facebook",
+          "title": "See how your link will look before you share it",
+          "title_from": "og:title",
+          "description": "ogpeek checks Open Graph and Twitter/X card tags, measures the preview image and mocks the card in six apps.",
+          "description_from": "og:description",
+          "site_name": "ogpeek demo",
+          "domain": "ogpeek.example",
+          "image_url": "https://ogpeek.example/og.png",
+          "image_from": "og:image",
+          "image_width": 1200,
+          "image_height": 630,
+          "image": true,
+          "large": true,
+          "twitter_card": "summary_large_image",
+          "note": "Reads og:* tags. Use the Sharing Debugger to refresh a cached preview."
+        }
+      ]
+    }
+  ]
+}

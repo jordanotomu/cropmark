@@ -51,7 +51,6 @@ body {
 .headline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 2px 0 8px; }
 .headline h2 { font-size: 13px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pill { white-space: nowrap; }
-.pill b { padding: 0 4px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
 .mini .pane { padding: 10px; background: #fff; min-height: 120px; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
 .mini .pane.dark { background: #313338; }
@@ -72,6 +71,11 @@ td.msg { word-break: break-word; }
 .ic.warn { color: #000; background: #ffd700; clip-path: polygon(50% 0, 100% 100%, 0 100%); line-height: 16px; }
 .ic.fail { background: #c00000; border-radius: 50%; }
 .empty { color: #555; padding: 6px; }
+.allgood { padding: 6px; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+details { margin-top: 6px; }
+summary { cursor: pointer; padding: 3px 2px; width: max-content; }
+summary:focus-visible { outline: 1px dotted #000; }
+details table { margin-top: 4px; }
 .err { padding: 8px; background: #fff; color: #c00000; }
 .desk-note { color: #fff; text-align: center; margin: 12px auto 0; max-width: 760px; text-shadow: 1px 1px #004040; }
 .taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: 32px; display: flex; align-items: center; gap: 6px; padding: 3px 4px;
@@ -143,8 +147,8 @@ td.msg { word-break: break-word; }
     <section class="target">
       <div class="addr"><span>Address</span><div class="sunken" title="{{.Address}}">{{.Address}}</div></div>
       <div class="headline">
-        <h2>{{.Target}}</h2>
-        <span class="pill"><b>{{.Summary.Pass}}</b>passed <b>{{.Summary.Warn}}</b>warnings <b>{{.Summary.Fail}}</b>failed <b>{{.Summary.Info}}</b>notes</span>
+        <h2 title="{{.Target}}">{{.Heading}}</h2>
+        <span class="pill">{{.Summary.Pass}} passed · {{plural .Summary.Warn "warning" "warnings"}} · {{.Summary.Fail}} failed · {{plural .Summary.Info "note" "notes"}}</span>
       </div>
       {{- if .Error}}
       <div class="sunken err">{{.Error}}</div>
@@ -222,17 +226,31 @@ td.msg { word-break: break-word; }
       {{- end}}
       <fieldset>
         <legend>Checks</legend>
-        {{- if .Findings}}
+        {{- if .Issues}}
         <table>
           <thead><tr><th></th><th>Check</th><th>Result</th></tr></thead>
           <tbody>
-          {{- range .Findings}}
+          {{- range .Issues}}
             <tr><td class="lv"><span class="ic {{.Level}}" title="{{.Level}}">{{badge .Level}}</span></td><td class="lb">{{.Label}}</td><td class="msg">{{.Message}}</td></tr>
           {{- end}}
           </tbody>
         </table>
+        {{- else if .Passed}}
+        <div class="allgood"><span class="ic pass">✓</span> Every check passed.</div>
         {{- else}}
         <div class="empty">No checks ran.</div>
+        {{- end}}
+        {{- if .Passed}}
+        <details>
+          <summary>{{len .Passed}} passed check{{if ne (len .Passed) 1}}s{{end}}</summary>
+          <table>
+            <tbody>
+            {{- range .Passed}}
+              <tr><td class="lv"><span class="ic pass" title="pass">✓</span></td><td class="lb">{{.Label}}</td><td class="msg">{{.Message}}</td></tr>
+            {{- end}}
+            </tbody>
+          </table>
+        </details>
         {{- end}}
       </fieldset>
     </section>
@@ -242,7 +260,7 @@ td.msg { word-break: break-word; }
   </div>
   <div class="status">
     <span>{{len .Targets}} target{{if ne (len .Targets) 1}}s{{end}}{{if .Strict}} · strict{{end}} · {{if .OK}}gate passed{{else}}gate failed{{end}}</span>
-    <span>{{.Summary.Pass}} passed</span><span>{{.Summary.Warn}} warnings</span><span>{{.Summary.Fail}} failed</span><span>{{.Summary.Info}} notes</span>
+    <span>{{.Summary.Pass}} passed</span><span>{{plural .Summary.Warn "warning" "warnings"}}</span><span>{{.Summary.Fail}} failed</span><span>{{plural .Summary.Info "note" "notes"}}</span>
   </div>
 </div>
 <p class="desk-note">Previews are approximations of commonly observed layouts, not screenshots of the real apps. Limits are commonly cited guidance, not official specs.</p>

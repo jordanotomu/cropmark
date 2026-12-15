@@ -22,8 +22,7 @@ var htmlTemplate string
 const maxEmbedBytes = 4 << 20
 
 var tmpl = template.Must(template.New("report").Funcs(template.FuncMap{
-	"lower": strings.ToLower,
-	"upper": strings.ToUpper,
+	"plural": plural,
 	"badge": func(l rules.Level) string {
 		return map[rules.Level]string{rules.Pass: "✓", rules.Info: "i", rules.Warn: "!", rules.Fail: "✕"}[l]
 	},
@@ -39,8 +38,11 @@ type htmlView struct {
 
 type targetView struct {
 	*inspect.Result
+	Heading string // page title, or the target when there is none
 	Address string
 	Cards   []cardView
+	Issues  []rules.Finding // everything that is not a pass, in check order
+	Passed  []rules.Finding
 }
 
 type cardView struct {
@@ -57,7 +59,12 @@ type cardView struct {
 func HTML(w io.Writer, results []*inspect.Result, version string, strict bool) error {
 	v := htmlView{Version: version, Strict: strict, OK: OK(results, strict), Summary: Total(results)}
 	for _, r := range results {
-		t := targetView{Result: r, Address: r.URL}
+		t := targetView{Result: r, Address: r.URL, Heading: r.Target}
+		if r.Meta != nil {
+			if title, _ := r.Meta.Lookup("og:title", "<title>"); title != "" {
+				t.Heading = title
+			}
+		}
 		if r.Page != nil && r.Page.FinalURL != "" {
 			t.Address = r.Page.FinalURL
 		}
@@ -66,6 +73,13 @@ func HTML(w io.Writer, results []*inspect.Result, version string, strict bool) e
 		}
 		for _, c := range r.Cards {
 			t.Cards = append(t.Cards, newCardView(c))
+		}
+		for _, f := range r.Findings {
+			if f.Level == rules.Pass {
+				t.Passed = append(t.Passed, f)
+			} else {
+				t.Issues = append(t.Issues, f)
+			}
 		}
 		v.Targets = append(v.Targets, t)
 	}
