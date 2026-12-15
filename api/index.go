@@ -1,44 +1,14 @@
-// Package handler is the Vercel function. Vercel calls Handler for every
-// request; all of the work happens in internal/web, the same code that
-// `ogpeek serve` runs.
+// Package handler is the Vercel function. It receives every request and hands
+// it to the same handler that `ogpeek serve` runs.
 package handler
 
 import (
 	"net/http"
-	"os"
 
-	"github.com/jordanotomu/ogpeek/internal/web"
+	"github.com/jordanotomu/ogpeek/hosted"
 )
 
-var site = web.New(web.Config{
-	Version:  version(),
-	Base:     base(),
-	ClientIP: clientIP,
-})
+var site = hosted.Handler()
 
 // Handler serves the site.
 func Handler(w http.ResponseWriter, r *http.Request) { site.ServeHTTP(w, r) }
-
-// clientIP reads the address Vercel's edge saw. Vercel overwrites these
-// headers, so a visitor cannot choose their own.
-func clientIP(r *http.Request) string {
-	if ip := r.Header.Get("X-Vercel-Forwarded-For"); ip != "" {
-		return ip
-	}
-	return r.Header.Get("X-Real-Ip")
-}
-
-// base is the production address, which Vercel puts in the environment.
-func base() string {
-	if host := os.Getenv("VERCEL_PROJECT_PRODUCTION_URL"); host != "" {
-		return "https://" + host
-	}
-	return ""
-}
-
-func version() string {
-	if sha := os.Getenv("VERCEL_GIT_COMMIT_SHA"); len(sha) >= 7 {
-		return sha[:7]
-	}
-	return "web"
-}

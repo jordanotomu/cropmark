@@ -1,0 +1,3 @@
+# Opening a result runs a check, so crawlers should not follow them.
+User-agent: *
+Disallow: /?url=

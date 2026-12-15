@@ -1,0 +1,10 @@
+/bin
+/dist
+/docs
+/e2e
+/testdata
+/report.html
+/cmd
+/internal/report
+/internal/testsite
+**/*_test.go
