@@ -1,0 +1,7 @@
+/bin/
+/dist/
+/ogpeek
+*.test
+*.out
+coverage.*
+report.html
