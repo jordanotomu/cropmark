@@ -111,7 +111,7 @@ func TestRun(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if !bytes.Contains(b, []byte("ogpeek report")) || !bytes.Contains(b, []byte("data:image/png;base64,")) {
+			if !bytes.Contains(b, []byte("ogpeek report")) || !bytes.Contains(b, []byte("data:image/jpeg;base64,")) {
 				t.Error("report incomplete")
 			}
 		}},

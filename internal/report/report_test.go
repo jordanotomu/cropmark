@@ -225,16 +225,16 @@ func TestHTML(t *testing.T) {
 		}
 	}
 	for _, p := range rules.Platforms {
-		if !strings.Contains(out, ">"+p.Name+"<") {
-			t.Errorf("missing card window for %s", p.Name)
+		if !strings.Contains(out, "<h3>"+p.Short+"</h3>") {
+			t.Errorf("missing card for %s", p.Short)
 		}
 	}
 	for _, s := range []string{
-		"data:image/png;base64,",                   // the preview image is embedded
-		"background: #008080",                      // teal desktop
-		"linear-gradient(90deg, #000080, #1084d0)", // navy title bar
-		"--accent: #000080",                        // discord accent from theme-color
-		"image not usable",                         // X card for the broken page (404 twitter:image)
+		"data:image/jpeg;base64,",                 // the preview picture is embedded
+		"data:font/woff2;base64,",                 // so is the typeface
+		`fill="#f2c14e"`,                          // discord accent from theme-color
+		"Your link works, but X gets no picture.", // the sentence for the broken page
+		"No picture, because its address returns 404",
 		"twitter:card",
 		"See how your link will look before you share it",
 		"gate failed",
@@ -264,23 +264,7 @@ func TestHTMLEscapesUntrustedContent(t *testing.T) {
 	if strings.Contains(out, "<script>alert") || strings.Contains(out, `" onmouseover="`) {
 		t.Error("untrusted metadata was not escaped")
 	}
-	if !strings.Contains(out, "--accent: #1e1f22") {
+	if !strings.Contains(out, `fill="#1e1f22"`) {
 		t.Error("unsafe theme-color should fall back to the default accent")
-	}
-}
-
-func TestSafeColor(t *testing.T) {
-	tests := map[string]string{
-		"#008080":               "#008080",
-		"teal":                  "teal",
-		"rgb(0, 128, 128)":      "rgb(0, 128, 128)",
-		"red;background:url(x)": "fallback",
-		"expression(alert(1))":  "fallback",
-		"":                      "fallback",
-	}
-	for in, want := range tests {
-		if got := safeColor(in, "fallback"); got != want {
-			t.Errorf("safeColor(%q) = %q, want %q", in, got, want)
-		}
 	}
 }

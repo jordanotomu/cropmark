@@ -96,7 +96,7 @@
             "final_url": "../../testdata/site/blog/broken/square.png",
             "status": 200,
             "content_type": "image/png",
-            "size": 1826,
+            "size": 1842,
             "size_from_header": true,
             "image": {
               "format": "png",
@@ -401,7 +401,7 @@
           "A fixture page with every link-preview tag in place."
         ],
         "theme_colors": [
-          "#000080"
+          "#f2c14e"
         ],
         "canonicals": [
           {
@@ -466,7 +466,7 @@
           },
           {
             "key": "og:image:alt",
-            "value": "The word ogpeek in a gray window on a teal background",
+            "value": "The word ogpeek in black on yellow, inside a thin black frame",
             "attr": "property"
           },
           {
@@ -480,7 +480,7 @@
             "source": "og:image",
             "raw": "https://ogpeek.example/og.png",
             "url": "https://ogpeek.example/og.png",
-            "alt": "The word ogpeek in a gray window on a teal background",
+            "alt": "The word ogpeek in black on yellow, inside a thin black frame",
             "width": 1200,
             "height": 630
           }
@@ -496,7 +496,7 @@
             "final_url": "../../testdata/site/og.png",
             "status": 200,
             "content_type": "image/png",
-            "size": 15825,
+            "size": 15064,
             "size_from_header": true,
             "image": {
               "format": "png",
@@ -515,7 +515,7 @@
           "final_url": "../../testdata/site/apple-touch-icon.png",
           "status": 200,
           "content_type": "image/png",
-          "size": 684,
+          "size": 707,
           "size_from_header": true,
           "image": {
             "format": "png",
@@ -625,7 +625,7 @@
           "id": "theme-color",
           "label": "theme-color",
           "level": "pass",
-          "message": "#000080"
+          "message": "#f2c14e"
         },
         {
           "id": "icon",
@@ -727,7 +727,7 @@
           "image": true,
           "large": true,
           "twitter_card": "summary_large_image",
-          "theme_color": "#000080",
+          "theme_color": "#f2c14e",
           "note": "Uses theme-color for the embed accent. Large image with twitter:card=summary_large_image, thumbnail otherwise."
         },
         {

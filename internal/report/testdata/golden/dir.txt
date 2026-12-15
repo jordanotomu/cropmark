@@ -63,7 +63,7 @@ ogpeek  ../../testdata/site/index.html
     PASS  og:image dimensions    1200×630
     PASS  og:image aspect        1.90:1
     PASS  canonical vs og:url    match
-    PASS  theme-color            #000080
+    PASS  theme-color            #f2c14e
     PASS  icon                   https://ogpeek.example/apple-touch-icon.png (png, 180×180)
 
   18 passed · 0 warnings · 0 failed · 0 notes
