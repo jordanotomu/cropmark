@@ -63,8 +63,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: e2e/package-lock.json
+      # The runner image already has Chrome, which the tests use.
       - working-directory: e2e
         run: |
           npm ci
-          npx playwright install --with-deps chromium
           npx playwright test

@@ -9,7 +9,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:8097",
     // Locally this drives the Chrome that is already installed.
-    channel: process.env.CI ? undefined : "chrome",
+    channel: "chrome",
   },
   webServer: [
     { ...root, command: "go run testdata/demo/serve.go -addr 127.0.0.1:8098", url: "http://127.0.0.1:8098/good" },
