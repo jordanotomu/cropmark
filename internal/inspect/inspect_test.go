@@ -48,7 +48,7 @@ func TestURL(t *testing.T) {
 			want: map[string]rules.Level{
 				"HTTP status": rules.Pass, "og:title": rules.Pass, "og:image fetch": rules.Pass,
 				"og:image dimensions": rules.Pass, "og:image aspect": rules.Pass, "icon": rules.Pass,
-				"og:image URL": rules.Warn, // the test server is plain http
+				"og:image URL": rules.Info, // plain http, but on loopback
 			},
 			check: func(t *testing.T, r *Result) {
 				if len(r.Images) != 1 || r.Images[0].Resp.Image.Width != 1200 {

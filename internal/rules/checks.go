@@ -3,6 +3,7 @@ package rules
 import (
 	"fmt"
 	"math"
+	"net"
 	"net/url"
 	"strings"
 
@@ -221,12 +222,23 @@ func imageURLFinding(img parse.Image) Finding {
 		return f("image.url", label, Warn, "protocol-relative %s; use an absolute https URL", quote(raw))
 	case !u.IsAbs():
 		return f("image.url", label, Warn, "relative %s (resolves to %s); not every scraper resolves relative image URLs", quote(raw), img.URL)
+	case u.Scheme == "http" && isLoopback(u.Hostname()):
+		return f("image.url", label, Info, "http on a local server; make sure production uses https")
 	case u.Scheme == "http":
 		return f("image.url", label, Warn, "uses http; some apps refuse insecure images, use https")
 	case u.Scheme != "https":
 		return f("image.url", label, Fail, "%s URLs cannot be fetched by scrapers", u.Scheme)
 	}
 	return f("image.url", label, Pass, "absolute https")
+}
+
+// isLoopback reports whether host is a local development host.
+func isLoopback(host string) bool {
+	if host == "localhost" || strings.HasSuffix(host, ".localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 func checkImages(in *Input) []Finding {
