@@ -170,7 +170,7 @@ func newRig(t *testing.T, answers map[string][][]string, h http.HandlerFunc) *ri
 	}))
 	t.Cleanup(srv.Close)
 	var mu sync.Mutex
-	tr := New(Policy{Resolver: r.dns, dial: func(ctx context.Context, network, addr string) (net.Conn, error) {
+	tr := New(Policy{Resolver: r.dns, Dial: func(ctx context.Context, network, addr string) (net.Conn, error) {
 		mu.Lock()
 		r.dialed = append(r.dialed, addr)
 		mu.Unlock()
@@ -290,7 +290,7 @@ func TestControlRefusesAtConnectTime(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { hits.Add(1) }))
 	defer srv.Close()
 	tr := New(Policy{})
-	_, err := tr.policy.dial(context.Background(), "tcp", srv.Listener.Addr().String())
+	_, err := tr.policy.Dial(context.Background(), "tcp", srv.Listener.Addr().String())
 	if !errors.Is(err, ErrPort) && !errors.Is(err, ErrAddress) {
 		t.Errorf("dial = %v, want a refusal", err)
 	}

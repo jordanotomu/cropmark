@@ -26,6 +26,10 @@ import (
 // refused before decoding. 25 megapixels is above every platform's limit.
 const MaxPixels = 25_000_000
 
+// maxBytes is the size a redrawn picture aims to stay under. A host may cap
+// the whole response (Vercel does, at 4.5 MB), and a page can hold two.
+const maxBytes = 700 << 10
+
 // Errors.
 var (
 	ErrTooBig = errors.New("picture has too many pixels to redraw")
@@ -66,15 +70,32 @@ func Make(data []byte, info imgsize.Info, longest int) (Image, error) {
 	dst := image.NewRGBA(image.Rect(0, 0, w, h))
 	draw.BiLinear.Scale(dst, dst.Bounds(), src, b, draw.Src, nil)
 
-	var out bytes.Buffer
-	if dst.Opaque() {
-		err = jpeg.Encode(&out, dst, &jpeg.Options{Quality: 82})
-		return Image{"image/jpeg", out.Bytes()}, err
+	if !dst.Opaque() {
+		// Keep transparency: apps draw it over their own background, and so
+		// does the page. Detailed ones that would be huge fall through.
+		var out bytes.Buffer
+		if err := png.Encode(&out, dst); err != nil {
+			return Image{}, err
+		}
+		if out.Len() <= maxBytes {
+			return Image{"image/png", out.Bytes()}, nil
+		}
+		white := image.NewRGBA(dst.Bounds())
+		draw.Draw(white, white.Bounds(), image.White, image.Point{}, draw.Src)
+		draw.Draw(white, white.Bounds(), dst, image.Point{}, draw.Over)
+		dst = white
 	}
-	// Keep transparency: apps draw it over their own background, and so does
-	// the page.
-	err = png.Encode(&out, dst)
-	return Image{"image/png", out.Bytes()}, err
+	var out bytes.Buffer
+	for _, q := range []int{82, 60, 35} {
+		out.Reset()
+		if err := jpeg.Encode(&out, dst, &jpeg.Options{Quality: q}); err != nil {
+			return Image{}, err
+		}
+		if out.Len() <= maxBytes {
+			break
+		}
+	}
+	return Image{"image/jpeg", out.Bytes()}, nil
 }
 
 func decode(data []byte, info imgsize.Info) (image.Image, error) {

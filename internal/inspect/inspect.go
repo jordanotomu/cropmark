@@ -25,6 +25,10 @@ type Options struct {
 	Client     *fetch.Client
 	KeepImages bool // retain image bytes so the HTML report can embed them
 	NoImages   bool // do not fetch images at all
+	// ErrText words a failed image fetch. It defaults to the error's own
+	// text; a public server replaces it, because that text can name internal
+	// addresses.
+	ErrText func(error) string
 }
 
 // Result is everything known about one target.
@@ -92,6 +96,9 @@ func URL(ctx context.Context, target string, o Options) *Result {
 			p.Resp = r
 			if err != nil {
 				p.Err, p.Cause = err.Error(), err
+				if o.ErrText != nil {
+					p.Err = o.ErrText(err)
+				}
 			}
 		})
 	}

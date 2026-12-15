@@ -54,8 +54,9 @@ type Policy struct {
 	// Resolver defaults to net.DefaultResolver.
 	Resolver Resolver
 
-	// dial replaces the real dialer in tests.
-	dial func(ctx context.Context, network, addr string) (net.Conn, error)
+	// Dial replaces the network dialer, so tests can put a local server
+	// behind a public address. It only ever sees addresses that passed.
+	Dial func(ctx context.Context, network, addr string) (net.Conn, error)
 }
 
 // Timeouts below the overall request deadline, so one slow stage cannot use
@@ -80,9 +81,9 @@ func New(p Policy) *Transport {
 		p.Resolver = net.DefaultResolver
 	}
 	t := &Transport{policy: p}
-	if t.policy.dial == nil {
+	if t.policy.Dial == nil {
 		d := &net.Dialer{Timeout: dialTimeout, Control: t.control}
-		t.policy.dial = d.DialContext
+		t.policy.Dial = d.DialContext
 	}
 	t.base = &http.Transport{
 		Proxy:                  nil,
@@ -147,7 +148,7 @@ func (t *Transport) dialContext(ctx context.Context, network, addr string) (net.
 	}
 	var firstErr error
 	for _, ip := range ips {
-		conn, err := t.policy.dial(ctx, network, net.JoinHostPort(ip.Unmap().String(), port))
+		conn, err := t.policy.Dial(ctx, network, net.JoinHostPort(ip.Unmap().String(), port))
 		if err == nil {
 			return conn, nil
 		}

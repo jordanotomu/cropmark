@@ -79,6 +79,22 @@ func TestMake(t *testing.T) {
 	}
 }
 
+func TestStaysSmall(t *testing.T) {
+	noise := image.NewNRGBA(image.Rect(0, 0, 1120, 1120))
+	x := uint32(1)
+	for i := range noise.Pix {
+		x = x*1664525 + 1013904223
+		noise.Pix[i] = byte(x >> 24)
+	}
+	got, err := Make(encode(t, imgsize.PNG, noise), imgsize.Info{Format: imgsize.PNG, Width: 1120, Height: 1120}, 1120)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Data) > maxBytes {
+		t.Errorf("random noise became %d bytes, over the %d target", len(got.Data), maxBytes)
+	}
+}
+
 // bomb returns a PNG of a few dozen bytes whose header claims w by h pixels.
 func bomb(w, h uint32) []byte {
 	var b bytes.Buffer
