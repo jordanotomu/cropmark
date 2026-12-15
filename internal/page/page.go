@@ -84,20 +84,20 @@ type Index struct {
 }
 
 type indexView struct {
-	Title, About, URL, Base, Stamp string
-	Checked, Invalid               bool
-	Headline, Detail               string
-	Result                         *resultView
-	Needs                          []need
-	Starter                        []proof.Change
-	StarterText                    string
+	Title, Home, About, URL, Base, Stamp string
+	Checked, Invalid                     bool
+	Headline, Detail                     string
+	Result                               *resultView
+	Needs                                []need
+	Starter                              []proof.Change
+	StarterText                          string
 }
 
 // Write draws the whole document, or with fragment set, only the part inside
 // <main> that the script swaps in.
 func Write(w io.Writer, in Index, fragment bool) error {
 	v := indexView{
-		Title: "ogpeek: see a link’s preview before you share it", About: about, URL: in.URL, Base: in.Base, Stamp: stamp,
+		Home: "ogpeek: see a link’s preview before you share it", About: about, URL: in.URL, Base: in.Base, Stamp: stamp,
 		Headline: "Paste a link to see its preview in six apps.",
 		Detail:   "You get the crop each app makes, the words it cuts off, and the exact tags to fix.",
 		Needs:    needs, Starter: proof.Starter(),
@@ -251,9 +251,9 @@ func counts(s rules.Summary) []string {
 	add := func(n int, one, many string) {
 		switch {
 		case n == 1:
-			out = append(out, "1 "+one)
+			out = append(out, "1\u00a0"+one)
 		case n > 1:
-			out = append(out, fmt.Sprintf("%d %s", n, many))
+			out = append(out, fmt.Sprintf("%d\u00a0%s", n, many))
 		}
 	}
 	add(s.Fail, "failed", "failed")

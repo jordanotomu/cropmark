@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{.Title}}</title>
+<title>{{or .Title .Home}}</title>
 <meta name="description" content="{{.About}}">
 <meta name="theme-color" content="#a4dded">
 <meta name="referrer" content="no-referrer">
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/page.css?v={{.Stamp}}">
 <script src="/app.js?v={{.Stamp}}" defer></script>
 </head>
-<body class="page">
+<body class="page" data-title="{{.Home}}">
 <header class="bar">
   <a class="brand" href="/">ogpeek</a>
   <form action="/" method="get" role="search">

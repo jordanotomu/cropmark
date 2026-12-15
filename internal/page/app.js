@@ -7,7 +7,7 @@
   const input = form.elements.url;
   const button = form.querySelector("button");
   const status = document.getElementById("status");
-  const home = document.title;
+  const home = document.body.dataset.title;
   let running = null;
 
   const hostOf = (link) => {
@@ -30,7 +30,13 @@
     }
   };
 
+  const sizes = new ResizeObserver((entries) => {
+    for (const e of entries) e.target.style.setProperty("--proof-height", `${Math.ceil(e.borderBoxSize[0].blockSize)}px`);
+  });
+
   const ready = () => {
+    sizes.disconnect();
+    for (const proof of main.querySelectorAll(".proof-in")) sizes.observe(proof);
     for (const b of main.querySelectorAll("[data-copy]")) b.hidden = false;
   };
 

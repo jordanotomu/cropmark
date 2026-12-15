@@ -31,7 +31,9 @@ h1:focus { outline: none; } /* focus is moved here for screen readers only */
 .defs { position: absolute; }
 .page .result { min-height: calc(100vh - var(--control) - 44px); } /* the blue reaches the bottom of the window */
 .proof { background: var(--blue); }
-.proof-in { padding: 34px var(--gutter) var(--s6); position: sticky; top: 0; max-width: 700px; }
+/* The proof stays beside the cards while they scroll. When it is taller than
+   the window it scrolls to its own end first; app.js measures it. */
+.proof-in { padding: 34px var(--gutter) var(--s6); position: sticky; top: min(0px, calc(100vh - var(--proof-height, 9999px))); max-width: 700px; }
 .side { padding: 34px var(--gutter) var(--s6); max-width: 900px; }
 h1 { font-size: var(--t-head); line-height: 1.12; font-weight: 700; letter-spacing: -0.015em; max-width: 16em; margin-bottom: var(--s3); text-wrap: balance; overflow-wrap: anywhere; }
 h2 { font-size: var(--t-title); line-height: 1.25; font-weight: 700; }
@@ -156,7 +158,7 @@ h2 { font-size: var(--t-title); line-height: 1.25; font-weight: 700; }
 /* Tags to change */
 .block { border-top: var(--rule) solid var(--ink); padding-top: 18px; margin-top: var(--s5); }
 .side > .block:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
-.block-h { display: flex; justify-content: space-between; align-items: end; gap: var(--s4); }
+.block-h { display: flex; justify-content: space-between; align-items: start; gap: var(--s4); }
 .block-h p { color: var(--soft); margin-top: var(--s1); }
 .copy { flex: none; border: var(--rule) solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 600 var(--t-note) var(--sans); padding: 6px 14px; min-width: 104px; cursor: pointer; }
 .copy:hover { background: var(--pale); }
@@ -208,7 +210,6 @@ td:first-child { white-space: nowrap; }
   .apps { grid-template-columns: minmax(0, 346px); }
   .side { padding-top: 24px; }
   .pick label { padding: 10px 0; }
-  .block-h { align-items: start; }
   .gate { margin-top: 8px; display: block; }
   .checks td:first-child { white-space: normal; }
 }
