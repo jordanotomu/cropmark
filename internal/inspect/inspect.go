@@ -41,6 +41,8 @@ type Result struct {
 	Findings []rules.Finding `json:"findings"`
 	Summary  rules.Summary   `json:"summary"`
 	Cards    []rules.Card    `json:"cards,omitempty"`
+
+	Cause error `json:"-"` // the error behind Error, for errors.Is
 }
 
 // Worst returns the most severe finding level.
@@ -60,6 +62,7 @@ func URL(ctx context.Context, target string, o Options) *Result {
 	res := &Result{Target: target, URL: NormalizeTarget(target)}
 	page, err := o.Client.Page(ctx, res.URL)
 	if err != nil {
+		res.Cause = err
 		return failed(res, page, fmt.Sprintf("could not fetch page: %v", err))
 	}
 	res.Page = page
@@ -88,7 +91,7 @@ func URL(ctx context.Context, target string, o Options) *Result {
 			r, err := o.Client.Image(ctx, u, o.KeepImages)
 			p.Resp = r
 			if err != nil {
-				p.Err = err.Error()
+				p.Err, p.Cause = err.Error(), err
 			}
 		})
 	}
