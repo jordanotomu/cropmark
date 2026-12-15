@@ -4,7 +4,8 @@
 //
 //	go run ./testdata/demo/serve.go -addr 127.0.0.1:8098 -report report.html
 //
-// The fixture is served at / and the optional report file at /report.html.
+// The fixture is served at /, the optional report file at /report.html, and one
+// page per result state at the paths listed in testsite.States.
 package main
 
 import (
@@ -25,7 +26,8 @@ func main() {
 	if err != nil || !net.ParseIP(host).IsLoopback() {
 		log.Fatalf("refusing to listen on non-loopback address %q", *addr)
 	}
-	site := testsite.Handler(func() string { return "http://" + *addr })
+	self := func() string { return "http://" + *addr }
+	site := testsite.StatesHandler(self, testsite.Handler(self))
 	mux := http.NewServeMux()
 	mux.HandleFunc("/report.html", func(w http.ResponseWriter, r *http.Request) {
 		if *reportFile == "" {
