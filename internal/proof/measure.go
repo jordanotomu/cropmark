@@ -113,15 +113,15 @@ func (f face) fit(s string, box float64, lines int) (string, bool) {
 }
 
 // clip keeps at most n runes. Page text can be megabytes long and no card
-// shows more than a few hundred characters.
+// shows more than a few hundred characters. The result is also cleaned.
 func clip(s string, n int) string {
 	for i := range s {
 		if n == 0 {
-			return s[:i] + "…"
+			return clean(s[:i]) + "…"
 		}
 		n--
 	}
-	return s
+	return clean(s)
 }
 
 func trimEnd(s string) string { return strings.TrimRight(s, " ,.;:-–—") }

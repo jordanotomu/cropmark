@@ -79,7 +79,7 @@ func attrFor(key string) string {
 }
 
 func open(attr, key string) string {
-	return fmt.Sprintf(`<meta %s="%s" content="`, attr, html.EscapeString(clean(clip(key, 60))))
+	return fmt.Sprintf(`<meta %s="%s" content="`, attr, html.EscapeString(clip(key, 60)))
 }
 
 // clean makes a value safe to print on one line: page text can hold newlines
@@ -103,7 +103,7 @@ func hole(key, before, hole string) Markup {
 
 // old is a tag as it is on the page now.
 func old(t parse.Tag) Markup {
-	return Markup{Before: open(t.Attr, t.Key) + html.EscapeString(clip(clean(t.Value), maxOldValue)) + `">`}
+	return Markup{Before: open(t.Attr, t.Key) + html.EscapeString(clip(t.Value, maxOldValue)) + `">`}
 }
 
 type changer struct {
@@ -344,7 +344,7 @@ func (c *changer) identity() {
 	case !web(canon) || same(canon, ogURL):
 	case same(ogURL, c.final):
 		link := func(href string) Markup {
-			return Markup{Before: `<link rel="canonical" href="` + html.EscapeString(clip(clean(href), maxOldValue)) + `">`}
+			return Markup{Before: `<link rel="canonical" href="` + html.EscapeString(clip(href, maxOldValue)) + `">`}
 		}
 		c.add(Change{Del: []Markup{link(c.m.Canonicals[0].Href)}, Add: []Markup{link(c.final)}, Note: "The canonical link and og:url should name the same address."})
 	default:
