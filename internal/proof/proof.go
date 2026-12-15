@@ -328,11 +328,11 @@ func usableReason(c rules.Card) string {
 	pr := c.ImageProbe
 	switch {
 	case !strings.HasPrefix(c.ImageURL, "http://") && !strings.HasPrefix(c.ImageURL, "https://"):
-		return "its address does not start with https"
+		return "the picture’s address is not a web address"
 	case pr == nil || pr.Err != "" || pr.Resp == nil:
 		return "the file could not be opened"
 	case pr.Resp.Status < 200 || pr.Resp.Status > 299:
-		return fmt.Sprintf("its address returns %d", pr.Resp.Status)
+		return fmt.Sprintf("the picture returns %d", pr.Resp.Status)
 	case pr.Resp.Image == nil:
 		return "the file is not a picture"
 	case pr.Resp.Image.Format == "svg":

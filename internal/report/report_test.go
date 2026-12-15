@@ -234,7 +234,7 @@ func TestHTML(t *testing.T) {
 		"data:font/woff2;base64,",                 // so is the typeface
 		`fill="#f2c14e"`,                          // discord accent from theme-color
 		"Your link works, but X gets no picture.", // the sentence for the broken page
-		"No picture, because its address returns 404",
+		"No picture, because the picture returns 404",
 		"twitter:card",
 		"See how your link will look before you share it",
 		"gate failed",
