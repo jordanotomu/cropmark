@@ -13,6 +13,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 // Origin is the placeholder origin used inside the fixture pages.
@@ -28,7 +29,6 @@ func Dir() string {
 // serves /old, which redirects to /.
 func Handler(self func() string) http.Handler {
 	root := Dir()
-	files := http.FileServer(http.Dir(root))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		p := r.URL.Path
 		if p == "/old" {
@@ -38,17 +38,18 @@ func Handler(self func() string) http.Handler {
 		if strings.HasSuffix(p, "/") {
 			p += "index.html"
 		}
-		if !strings.HasSuffix(p, ".html") {
-			files.ServeHTTP(w, r)
-			return
-		}
+		// Files are served from memory: handing an *os.File to net/http takes
+		// the sendfile path, which the race detector flags inside the
+		// standard library on Windows.
 		b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(filepath.Clean("/"+p))))
 		if err != nil {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Write(bytes.ReplaceAll(b, []byte(Origin), []byte(self())))
+		if strings.HasSuffix(p, ".html") {
+			b = bytes.ReplaceAll(b, []byte(Origin), []byte(self()))
+		}
+		http.ServeContent(w, r, p, time.Time{}, bytes.NewReader(b))
 	})
 }
 
