@@ -45,6 +45,7 @@ const usage = `ogpeek: see how your link will look before you share it.
 Usage:
   ogpeek [flags] <url>...
   ogpeek [flags] --dir <folder>
+  ogpeek serve [flags]          run the web page on this machine
 
 Examples:
   ogpeek example.com
@@ -132,6 +133,9 @@ func isTerminal(f *os.File) bool {
 }
 
 func run(ctx context.Context, args []string, stdout, stderr io.Writer, tty bool) int {
+	if len(args) > 0 && args[0] == "serve" {
+		return serve(ctx, args[1:], stdout, stderr)
+	}
 	c, err := parseArgs(args, stderr)
 	if errors.Is(err, flag.ErrHelp) {
 		return exitOK
