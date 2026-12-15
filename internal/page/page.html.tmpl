@@ -1,0 +1,299 @@
+{{define "index"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<meta name="description" content="{{.About}}">
+<meta name="theme-color" content="#a4dded">
+<meta name="referrer" content="no-referrer">
+{{- if .Checked}}
+<meta name="robots" content="noindex">
+{{- end}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ogpeek">
+<meta property="og:title" content="ogpeek: see a link’s preview before you share it">
+<meta property="og:description" content="{{.About}}">
+{{- if .Base}}
+<meta property="og:url" content="{{.Base}}/">
+<link rel="canonical" href="{{.Base}}/">
+<meta property="og:image" content="{{.Base}}/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The dashed shape of a large preview, with lines around the middle square that small thumbnails keep">
+{{- end}}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/page.css?v={{.Stamp}}">
+<script src="/app.js?v={{.Stamp}}" defer></script>
+</head>
+<body class="page">
+<header class="bar">
+  <a class="brand" href="/">ogpeek</a>
+  <form action="/" method="get" role="search">
+    <label class="vh" for="url">Link to check</label>
+    <input id="url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="2048" required placeholder="Paste a link" value="{{.URL}}"{{if .Invalid}} aria-invalid="true" aria-describedby="headline"{{end}}>
+    <button class="go" type="submit">Check link</button>
+  </form>
+</header>
+<main id="main">
+{{- template "main" .}}
+</main>
+<p class="vh" role="status" id="status"></p>
+<template id="checking">
+  <div class="result">
+    <section class="proof"><div class="proof-in">
+      <div><h1 id="headline" tabindex="-1">Checking <span data-host></span></h1>
+      <p class="detail" data-wait>Reading the page, then its picture.</p></div>
+      <div class="views">{{template "blank" .}}</div>
+    </div></section>
+    <div class="side"><div class="apps">
+    {{- range .Needs}}
+      <section class="app"><h3>{{.Name}}</h3><p class="note ok">Waiting</p></section>
+    {{- end}}
+    </div></div>
+  </div>
+</template>
+</body>
+</html>
+{{end}}
+
+{{define "main"}}
+{{- if .Result}}{{template "result" .Result}}{{else}}{{template "start" .}}{{end}}
+{{- end}}
+
+{{/* The first screen, and the one for a link that could not be read. */}}
+{{define "start"}}
+<div class="result">
+  <section class="proof"><div class="proof-in">
+    <div>
+      <h1 id="headline" tabindex="-1">{{.Headline}}</h1>
+      <p class="detail">{{.Detail}}</p>
+    </div>
+    {{- if not .Invalid}}
+    <div class="views">
+      <div class="sheet">
+        <svg viewBox="0 0 1200 630" aria-hidden="true"><rect class="want" width="1200" height="630"/><path class="keep thin" d="M285 0V630M915 0V630"/></svg>
+        <svg class="labels" aria-hidden="true">
+          <text class="mid" x="50%" y="50%" dy="-4">Small thumbnails<tspan x="50%" dy="1.25em">keep this square</tspan></text>
+        </svg>
+      </div>
+      <p class="cap"><b>The shape of a large preview, 1200 by 630</b>Some apps shrink it to the square in the middle, so keep what matters there.</p>
+    </div>
+    {{- end}}
+  </div></section>
+  <div class="side">
+    <section class="block" aria-labelledby="needs">
+      <h2 id="needs">What each app needs</h2>
+      <table>
+        <thead><tr><th scope="col">App</th><th scope="col">Shows a large picture when</th><th scope="col">Text it shows</th></tr></thead>
+        <tbody>
+        {{- range .Needs}}
+          <tr><th scope="row">{{.Name}}</th><td>{{.When}}</td><td>{{.Text}}</td></tr>
+        {{- end}}
+        </tbody>
+      </table>
+    </section>
+    <section class="block" aria-labelledby="starter">
+      <div class="block-h"><div><h2 id="starter">Tags to start from</h2><p>They go inside &lt;head&gt;. Replace the marked parts.</p></div>
+      <button class="copy" type="button" data-copy="{{.StarterText}}" hidden>Copy tags</button></div>
+      <ul class="tags">
+        {{- range .Starter}}{{range .Add}}
+        <li><code>{{template "new" .}}</code></li>
+        {{- end}}{{end}}
+      </ul>
+    </section>
+    <footer class="block">{{template "fine" .}}</footer>
+  </div>
+</div>
+{{end}}
+
+{{define "blank"}}<div class="sheet"><svg viewBox="0 0 1200 630" aria-hidden="true"><rect class="want" width="1200" height="630"/></svg></div>{{end}}
+
+{{define "fine"}}
+      <p class="fine">Crops and text limits are close estimates. Apps change them without saying so, and the real preview can differ a little.</p>
+      <p class="fine">The ogpeek server opens the link and redraws its picture for you, so the site sees the server and not your browser.</p>
+      <p class="fine"><a href="https://github.com/jordanotomu/ogpeek">Source code</a></p>
+{{end}}
+
+{{define "result"}}{{$r := .}}
+<div class="result" id="{{.ID}}">
+  {{- if .Symbols}}
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    {{- range .Symbols}}
+    <symbol id="{{.ID}}" viewBox="0 0 {{.W}} {{.H}}" preserveAspectRatio="none">{{if .Href}}<image href="{{.Href}}" width="{{.W}}" height="{{.H}}" preserveAspectRatio="none"/>{{else}}<rect width="{{.W}}" height="{{.H}}" fill="#fff"/>{{end}}</symbol>
+    {{- end}}
+  </svg>
+  {{- end}}
+  <section class="proof"><div class="proof-in">
+    <div>
+      {{if .Report}}<h2 class="vh">{{.Address}}</h2>{{end}}
+      <h1 id="{{if .Report}}{{.ID}}-{{end}}headline" tabindex="-1">{{.Headline}}</h1>
+      <p class="detail">{{.Detail}}</p>
+    </div>
+    {{- if .Figures}}
+    <div>
+    <div class="views">
+      {{- range .Figures}}
+      <figure class="view{{if .Problem}} bad{{end}}" data-apps="{{.AppIDs}}">
+        <div class="sheet">
+          <svg viewBox="{{.Box}}" role="img" aria-label="{{.Alt}}">
+            {{- if .Symbol}}
+            <use href="#{{.Symbol}}" width="{{.PicW}}" height="{{.PicH}}"/>
+            {{- if not .Whole}}
+            <path class="fade" fill-rule="evenodd" d="{{.Fade}}"/>
+            {{- end}}
+            {{- end}}
+            {{- if .Want.W}}
+            <rect class="want" x="{{.Want.X}}" y="{{.Want.Y}}" width="{{.Want.W}}" height="{{.Want.H}}"/>
+            {{- end}}
+            {{- if .Symbol}}
+            <rect class="keep" x="{{.Crop.X}}" y="{{.Crop.Y}}" width="{{.Crop.W}}" height="{{.Crop.H}}"/>
+            {{- end}}
+          </svg>
+          <svg class="labels" aria-hidden="true">
+            {{- with .WantLabel}}
+            <text class="end" x="{{.X}}" y="{{.Y}}" dx="-10" dy="22">Shape for a large preview<tspan x="{{.X}}" dx="-10" dy="1.25em">1200 by 630</tspan></text>
+            {{- end}}
+            {{- with .KeepLabel}}
+            <text class="l-keep" x="{{.X}}" y="{{.Y}}" dx="16" dy="-24">{{$r.What .Figure}}<tspan x="{{.X}}" dx="16" dy="1.25em">{{.Figure.Crop.W}} by {{.Figure.Crop.H}}</tspan></text>
+            {{- end}}
+          </svg>
+        </div>
+        <figcaption>
+          <p class="cap">
+          {{- if .Symbol}}<b>Your picture, {{.PicW}} by {{.PicH}}</b>{{.Name}}, {{.Size}}{{if .Undrawn}}. {{.Undrawn}}{{end}}
+          {{- else}}<b class="why">{{.Why}}</b>{{end}}</p>
+          <ul class="legend">
+            {{- if .Symbol}}
+            <li class="l-keep{{if .KeepLabel}} drawn{{end}}">{{$r.What .}}, {{if .Whole}}the whole picture{{if .Problem}}, but small{{end}}{{else}}{{.Crop.W}} by {{.Crop.H}}{{end}}</li>
+            {{- end}}
+            {{- if .Want.W}}
+            <li class="l-want{{if .WantLabel}} drawn{{end}}">Shape for a large preview, 1200 by 630</li>
+            {{- end}}
+          </ul>
+        </figcaption>
+      </figure>
+      {{- end}}
+    </div>
+    {{- if gt (len .Figures) 1}}
+    <fieldset class="pick">
+      <legend>Show the crop in</legend>
+      {{- range .Apps}}
+      <label><input type="radio" name="{{$r.ID}}-crop" value="{{.ID}}"{{if eq .ID $r.Picked}} checked{{end}}><span>{{.Name}}</span></label>
+      {{- end}}
+    </fieldset>
+    {{- end}}
+    </div>
+    {{- end}}
+  </div></section>
+  <div class="side">
+    {{- if .Apps}}
+    <h2 class="vh">How each app shows it</h2>
+    <div class="apps">
+      {{- range .Apps}}
+      <section class="app" data-app="{{.ID}}">
+        <h3>{{.Name}}</h3>
+        {{template "card" .}}
+        {{- range .Notes}}
+        <p class="note{{if not .Problem}} ok{{end}}">{{.Text}}</p>
+        {{- end}}
+      </section>
+      {{- end}}
+    </div>
+    {{- end}}
+    {{- if .Apps}}
+    <section class="block" aria-labelledby="{{.ID}}-tags">
+      {{- if .Changes}}
+      <div class="block-h"><div><h2 id="{{.ID}}-tags">{{if .Optional}}Tags you could tidy{{else}}Tags to change{{end}}</h2>{{if .Hint}}<p>{{.Hint}}</p>{{end}}</div>
+      {{- if and .NewTags (not .Report)}}
+      <button class="copy" type="button" data-copy="{{.NewTags}}" hidden>Copy tags</button>
+      {{- end}}</div>
+      {{template "tags" .Changes}}
+      {{- else}}
+      <h2 id="{{.ID}}-tags">No tags to change</h2>
+      {{- end}}
+    </section>
+    {{- end}}
+    {{- if .Checks}}
+    <section class="block">
+      <details{{if .Report}} open{{end}}>
+        <summary>{{.ChecksTitle}}</summary>
+        <table class="checks">
+          <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">What was found</th></tr></thead>
+          <tbody>
+          {{- range .Checks}}
+            <tr><td>{{.Label}}</td><td class="lv-{{.Level}}">{{word .Level}}</td><td>{{.Message}}</td></tr>
+          {{- end}}
+          </tbody>
+        </table>
+      </details>
+    </section>
+    {{- end}}
+    {{- if not .Report}}
+    <footer class="block">{{template "fine" .}}</footer>
+    {{- end}}
+  </div>
+</div>
+{{end}}
+
+{{define "tags"}}
+      <ul class="tags">
+        {{- range .}}
+        <li>
+          {{- range .Del}}<code><del><span aria-hidden="true">- </span><span class="vh">Remove: </span>{{.}}</del></code>{{end}}
+          {{- range .Add}}<code><ins><span aria-hidden="true">+ </span><span class="vh">Add: </span>{{template "new" .}}</ins></code>{{end}}
+          {{- with .Note}}<p>{{.}}</p>{{end}}</li>
+        {{- end}}
+      </ul>
+{{end}}
+
+{{define "new"}}{{.Before}}{{with .Hole}}<span class="hole">{{.}}</span>{{end}}{{.After}}{{end}}
+
+{{define "line"}}{{.Keep}}{{if .Cut}}<mark>{{.Last}}</mark>{{end}}{{end}}
+
+{{define "crop"}}<svg class="{{.Class}}" preserveAspectRatio="{{if eq .Class "th"}}xMidYMid slice{{else}}xMidYMid{{end}}" viewBox="{{.Crop.X}} {{.Crop.Y}} {{.Crop.W}} {{.Crop.H}}" aria-hidden="true"><use href="#{{.Symbol}}" width="{{.W}}" height="{{.H}}"/></svg>{{end}}
+
+{{define "card"}}
+{{- if eq .Kind "bare"}}<div class="c c-bare">{{.Address}}</div>
+{{- else if eq .ID "imessage"}}<div class="c c-imessage">
+  {{- if eq .Kind "large"}}{{template "crop" .}}<div class="tx"><b>{{template "line" .Title}}</b>{{if .Titled}}<br><span class="m">{{.Domain}}</span>{{end}}</div>
+  {{- else}}<div class="row">{{if .IconURI}}<img class="ico" src="{{.IconURI}}" alt="">{{end}}<div class="tx"><b>{{template "line" .Title}}</b>{{if .Titled}}<br><span class="m">{{.Domain}}</span>{{end}}</div>{{if .Symbol}}{{template "crop" .}}{{end}}</div>
+  {{- end}}</div>
+{{- else if eq .ID "x"}}
+  {{- if eq .Kind "large"}}<div class="c c-x large"><div class="over">{{template "crop" .}}<span class="t">{{template "line" .Title}}</span></div><div class="from">From {{.Domain}}</div></div>
+  {{- else}}<div class="c c-x"><div class="row">{{if .Symbol}}{{template "crop" .}}{{end}}<div class="tx">{{.Domain}}<br><span class="t">{{template "line" .Title}}</span>{{if .Desc.Keep}}<br>{{template "line" .Desc}}{{end}}</div></div></div>
+  {{- end}}
+{{- else if eq .ID "linkedin"}}<div class="c c-linkedin">
+  {{- if eq .Kind "large"}}{{template "crop" .}}<div class="tx"><b>{{template "line" .Title}}</b>{{if .Titled}}<br><span class="m">{{.Domain}}</span>{{end}}</div>
+  {{- else}}<div class="row">{{if .Symbol}}{{template "crop" .}}{{end}}<div class="tx"><b>{{template "line" .Title}}</b>{{if .Titled}}<br><span class="m">{{.Domain}}</span>{{end}}</div></div>
+  {{- end}}</div>
+{{- else if eq .ID "facebook"}}<div class="c c-facebook">
+  {{- if eq .Kind "large"}}{{template "crop" .}}<div class="tx">{{if .Titled}}{{.Domain}}<br>{{end}}<b class="t">{{template "line" .Title}}</b>{{if .Desc.Keep}}<br>{{template "line" .Desc}}{{end}}</div>
+  {{- else}}<div class="row">{{if .Symbol}}{{template "crop" .}}{{end}}<div class="tx">{{if .Titled}}{{.Domain}}<br>{{end}}<b class="t">{{template "line" .Title}}</b>{{if .Desc.Keep}}<br>{{template "line" .Desc}}{{end}}</div></div>
+  {{- end}}</div>
+{{- else if eq .ID "slack"}}<div class="c c-slack"><div class="row"><div class="tx"><b class="site">{{if .IconURI}}<img class="ico" src="{{.IconURI}}" alt="">{{end}}{{.Site}}</b>{{if .Titled}}<b class="t">{{template "line" .Title}}</b>{{end}}{{if .Desc.Keep}}<br>{{template "line" .Desc}}{{end}}</div>{{if eq .Kind "small"}}{{template "crop" .}}{{end}}</div>{{if eq .Kind "large"}}{{template "crop" .}}{{end}}</div>
+{{- else if eq .ID "discord"}}<div class="c c-discord"><svg class="accent" aria-hidden="true"><rect width="4" height="100%" fill="{{.Accent}}"/></svg><div class="row"><div class="tx">{{if ne .Site .Domain}}{{.Site}}<br>{{end}}<b class="t">{{template "line" .Title}}</b>{{if .Desc.Keep}}<br>{{template "line" .Desc}}{{end}}</div>{{if eq .Kind "small"}}{{template "crop" .}}{{end}}</div>{{if eq .Kind "large"}}{{template "crop" .}}{{end}}</div>
+{{- end}}
+{{- end}}
+
+{{define "report"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="ogpeek {{.Version}}">
+<title>ogpeek report</title>
+<style>{{.CSS}}</style>
+</head>
+<body class="report">
+{{- range .Results}}
+<header class="bar"><b class="brand">ogpeek</b><p class="address">{{.Address}}</p><span class="gate">{{.Counts}}</span></header>
+{{template "result" .}}
+{{- end}}
+<footer class="end-note"><p class="fine">{{.Footer}}</p><p class="fine">Crops and text limits are close estimates. Apps change them without saying so, and the real preview can differ a little.</p></footer>
+</body>
+</html>
+{{end}}

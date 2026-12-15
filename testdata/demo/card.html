@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- The preview picture for the site itself. Capture it at 1200 by 630:
+     make card -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../internal/page/tokens.css">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(../../internal/page/assets/schibsted-grotesk.woff2); font-weight: 400 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; background: var(--blue); color: var(--ink); font-family: var(--sans); position: relative; overflow: hidden; }
+.wide { position: absolute; inset: 20px; border: 4px dashed var(--ink); }
+.square { position: absolute; left: 285px; top: 0; width: 630px; height: 630px; border: solid var(--ink); border-width: 0 5px; padding: 0 44px; display: flex; flex-direction: column; justify-content: center; }
+h1 { font-size: 70px; line-height: 1.02; letter-spacing: -.02em; font-weight: 700; }
+p { font-size: 27px; line-height: 1.25; font-weight: 600; }
+.square p { margin-top: 26px; }
+.l, .r { position: absolute; bottom: 48px; width: 205px; }
+.l { left: 48px; } .r { right: 48px; text-align: right; }
+</style>
+<div class="wide"></div>
+<div class="square"><h1>See your link’s preview before you share it</h1><p>Small thumbnails keep only this square.</p></div>
+<p class="l">Large previews show this</p><p class="r">and this</p>

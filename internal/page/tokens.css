@@ -1,0 +1,50 @@
+/* Design tokens. This file is the only place these values are written: the
+   page, the HTML report and docs/DESIGN.md all read or cite it. */
+:root {
+  /* Color */
+  --ink: #1b1b1b; /* text, rules, the recommended shape, anything that is fine */
+  --soft: #5a5f61; /* secondary text */
+  --paper: #ffffff;
+  --blue: #a4dded; /* non-photo blue: the field the proof sits on */
+  --pale: #e2f3f8; /* the same blue, under tags */
+  --red: #d3202a; /* red pencil: problems only */
+  --red-on-blue: #a4121c; /* the same red for text on the blue field, 5.2:1 */
+  --red-on-dark: #ff7a80; /* the same red on the dark card */
+
+  /* Type: Schibsted Grotesk for the page, the system face inside cards */
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --card: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --t-head: 34px;
+  --t-link: 22px;
+  --t-title: 20px;
+  --t-button: 17px;
+  --t-body: 15px;
+  --t-note: 14px;
+  --t-small: 13px;
+
+  /* Space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 20px;
+  --s5: 30px;
+  --s6: 40px;
+  --gutter: 40px;
+
+  /* Lines */
+  --rule: 2px;
+  --crop: 3px;
+  --control: 56px;
+}
+
+@media (max-width: 699px) {
+  :root {
+    --t-head: 27px;
+    --t-link: 17px;
+    --gutter: 18px;
+    --s5: 26px;
+    --s6: 28px;
+    --control: 50px;
+  }
+}
