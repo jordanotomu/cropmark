@@ -6,6 +6,9 @@ cropmark shows how a link's preview will look in six apps, what gets cropped or 
 
 ## Try it
 
+Open **[cropmark-alpha.vercel.app](https://cropmark-alpha.vercel.app)** and paste a link.
+
+Or run it yourself. 
 You need [Go](https://go.dev/dl/) 1.26 or newer.
 
 ```sh
